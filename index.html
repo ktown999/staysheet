@@ -326,7 +326,11 @@
 <footer class="foot">
   <div class="wrap">
     <div class="disc" data-i18n="foot.disc">StaySheet는 코어브릿지(COREBRIDGE)가 만든 브라우저 로컬 도구입니다. 숙박 인허가·명부 요건은 국가와 지자체에 따라 다르므로 인쇄 전 관할 기관의 최신 안내를 확인하세요. 이 도구는 법적 자문을 대체하지 않습니다.</div>
-    <p class="cb-cross">조식·디저트를 포장해 파신다면 알레르기 표시도: <a href="https://ktown999.github.io/allergensheet/?utm_source=staysheet&amp;utm_medium=referral&amp;utm_campaign=stay_launch" target="_blank" rel="noopener">AllergenSheet</a> — 메뉴 알레르겐 표·라벨</p>
+    <p class="cb-cross">
+      <span data-i18n="cross.allergen.before">조식·디저트를 포장해 파신다면 알레르기 표시도:</span>
+      <a href="https://ktown999.github.io/allergensheet/?utm_source=staysheet&amp;utm_medium=referral&amp;utm_campaign=stay_launch" target="_blank" rel="noopener" aria-label="AllergenSheet — 메뉴 알레르겐 표와 라벨 만들기">AllergenSheet</a>
+      <span data-i18n="cross.allergen.after">— 메뉴 알레르겐 표·라벨</span>
+    </p>
     <div class="foot-row">
       <span class="brandline">코어브릿지 COREBRIDGE</span>
       <span data-i18n="foot.slogan">대표님과 시장을 이어주는 핵심 파트너, 코어브릿지가 끝까지 책임지고 함께하겠습니다.</span>
@@ -429,7 +433,9 @@ ko:{
 'toast.limit':'Free 한도에 도달했습니다.','toast.msg':'메시지를 만들 숙소 정보가 부족합니다.','toast.badfile':'JSON 파일을 읽을 수 없습니다.',
 'pr.lockedDoc':'이 문서는 Pro에서 인쇄할 수 있습니다. 지금 미리보기는 워터마크가 붙은 상태입니다.','pr.msgLocked':'Pro에서 복사·다운로드할 수 있습니다.','pr.multiNote':'5개 언어 게스트 가이드를 A4 5장으로 한 번에 인쇄합니다.','pr.freeTag':'Free 인쇄물 하단에는 StaySheet Free 표기가 들어갑니다.',
 'plan.buy':'결제하고 Pro 열기','plan.ready':'결제 페이지가 연결되어 있습니다','plan.pending':'결제 연결 준비 중 · 지금은 이메일 예약','plan.active':'Pro 활성화됨',
-'plan.lockedToast':'이 기능은 Pro입니다. 런치가 ₩9,900으로 지금 예약할 수 있습니다.','plan.noKey':'아직 Pro 코드 발급 전입니다. 결제 연결 후 코드가 발급됩니다.','plan.keyAsk':'Pro 코드를 입력하세요','plan.badKey':'코드가 맞지 않습니다.','plan.keyLink':'Pro 코드가 있으신가요?','bk.resetQ':'이 브라우저에 저장된 StaySheet 데이터를 지웁니다. 계속할까요?'
+'plan.lockedToast':'이 기능은 Pro입니다. 런치가 ₩9,900으로 지금 예약할 수 있습니다.','plan.noKey':'아직 Pro 코드 발급 전입니다. 결제 연결 후 코드가 발급됩니다.','plan.keyAsk':'Pro 코드를 입력하세요','plan.badKey':'코드가 맞지 않습니다.','plan.keyLink':'Pro 코드가 있으신가요?','bk.resetQ':'이 브라우저에 저장된 StaySheet 데이터를 지웁니다. 계속할까요?',
+'cross.allergen.before':'조식·디저트를 포장해 파신다면 알레르기 표시도:',
+'cross.allergen.after':'— 메뉴 알레르겐 표·라벨',
 },
 en:{
 'a11y.skip':'Skip to content','app.offline':'Works offline','app.uiLang':'Interface language',
@@ -488,7 +494,9 @@ en:{
 'toast.limit':'Free limit reached.','toast.msg':'Not enough property details to build the message.','toast.badfile':'That JSON file could not be read.',
 'pr.lockedDoc':'This document prints on Pro. The preview you see carries a watermark.','pr.msgLocked':'Copy and download are available on Pro.','pr.multiNote':'Prints the guest guide in five languages — five A4 pages at once.','pr.freeTag':'Free sheets carry a small “StaySheet Free” line in the footer.',
 'plan.buy':'Pay and unlock Pro','plan.ready':'Checkout is connected','plan.pending':'Checkout opens soon · reserve by email now','plan.active':'Pro is active',
-'plan.lockedToast':'This is a Pro feature. You can reserve it now at the launch price of $9.','plan.noKey':'No Pro codes have been issued yet — they come with checkout.','plan.keyAsk':'Enter your Pro code','plan.badKey':'That code does not match.','plan.keyLink':'Already have a Pro code?','bk.resetQ':'This clears the StaySheet data stored in this browser. Continue?'
+'plan.lockedToast':'This is a Pro feature. You can reserve it now at the launch price of $9.','plan.noKey':'No Pro codes have been issued yet — they come with checkout.','plan.keyAsk':'Enter your Pro code','plan.badKey':'That code does not match.','plan.keyLink':'Already have a Pro code?','bk.resetQ':'This clears the StaySheet data stored in this browser. Continue?',
+'cross.allergen.before':'If you pack breakfast or desserts to sell, allergen labelling applies too:',
+'cross.allergen.after':'— menu allergen chart and labels',
 },
 ja:{
 'a11y.skip':'本文へスキップ','app.offline':'オフライン動作','app.uiLang':'画面の言語',
@@ -547,7 +555,9 @@ ja:{
 'toast.limit':'Freeの上限に達しました。','toast.msg':'メッセージを作るための宿の情報が足りません。','toast.badfile':'JSONファイルを読み込めませんでした。',
 'pr.lockedDoc':'この書類の印刷はProです。現在のプレビューには透かしが入ります。','pr.msgLocked':'コピー・ダウンロードはProでご利用いただけます。','pr.multiNote':'5言語の館内案内をA4・5枚で一度に印刷します。','pr.freeTag':'Freeの印刷物下部には「StaySheet Free」の表示が入ります。',
 'plan.buy':'決済してProを有効化','plan.ready':'決済ページが接続されています','plan.pending':'決済準備中・現在はメール予約','plan.active':'Pro 有効',
-'plan.lockedToast':'この機能はProです。ローンチ価格 ¥相当 $9 で予約できます。','plan.noKey':'Proコードはまだ発行されていません。決済接続後に発行されます。','plan.keyAsk':'Proコードを入力','plan.badKey':'コードが一致しません。','plan.keyLink':'Proコードをお持ちですか？','bk.resetQ':'このブラウザに保存されたStaySheetのデータを消します。続けますか？'
+'plan.lockedToast':'この機能はProです。ローンチ価格 ¥相当 $9 で予約できます。','plan.noKey':'Proコードはまだ発行されていません。決済接続後に発行されます。','plan.keyAsk':'Proコードを入力','plan.badKey':'コードが一致しません。','plan.keyLink':'Proコードをお持ちですか？','bk.resetQ':'このブラウザに保存されたStaySheetのデータを消します。続けますか？',
+'cross.allergen.before':'朝食やデザートを容器包装して売るなら、アレルギー表示も:',
+'cross.allergen.after':'— メニューのアレルゲン表とラベル',
 },
 zh:{
 'a11y.skip':'跳到正文','app.offline':'离线可用','app.uiLang':'界面语言',
@@ -606,7 +616,9 @@ zh:{
 'toast.limit':'已达 Free 上限。','toast.msg':'房源信息不足，无法生成消息。','toast.badfile':'无法读取该 JSON 文件。',
 'pr.lockedDoc':'该文件需 Pro 才能打印，当前预览带有水印。','pr.msgLocked':'复制与下载需 Pro。','pr.multiNote':'一次打印五种语言的住客指南，共 5 页 A4。','pr.freeTag':'Free 打印件页脚会带 “StaySheet Free” 字样。',
 'plan.buy':'付款并开通 Pro','plan.ready':'支付页面已连接','plan.pending':'支付接入准备中 · 现在可邮件预约','plan.active':'Pro 已启用',
-'plan.lockedToast':'该功能属于 Pro，现在可按上线价 $9 预约。','plan.noKey':'Pro 代码尚未发放，接入支付后发放。','plan.keyAsk':'请输入 Pro 代码','plan.badKey':'代码不正确。','plan.keyLink':'已有 Pro 代码？','bk.resetQ':'将清除本浏览器中的 StaySheet 数据，继续吗？'
+'plan.lockedToast':'该功能属于 Pro，现在可按上线价 $9 预约。','plan.noKey':'Pro 代码尚未发放，接入支付后发放。','plan.keyAsk':'请输入 Pro 代码','plan.badKey':'代码不正确。','plan.keyLink':'已有 Pro 代码？','bk.resetQ':'将清除本浏览器中的 StaySheet 数据，继续吗？',
+'cross.allergen.before':'如果早餐或甜点需要包装出售，过敏原标示也同样适用：',
+'cross.allergen.after':'— 菜单过敏原表与标签',
 },
 fr:{
 'a11y.skip':'Aller au contenu','app.offline':'Fonctionne hors ligne','app.uiLang':'Langue de l’interface',
@@ -665,7 +677,9 @@ fr:{
 'toast.limit':'Limite Free atteinte.','toast.msg':'Informations insuffisantes pour rédiger le message.','toast.badfile':'Ce fichier JSON est illisible.',
 'pr.lockedDoc':'Ce document s’imprime avec Pro. L’aperçu affiché porte un filigrane.','pr.msgLocked':'Copie et téléchargement réservés à Pro.','pr.multiNote':'Imprime le livret d’accueil en cinq langues — cinq pages A4 d’un coup.','pr.freeTag':'Les fiches Free portent la mention « StaySheet Free » en pied de page.',
 'plan.buy':'Payer et activer Pro','plan.ready':'Le paiement est connecté','plan.pending':'Paiement bientôt disponible · réservez par e-mail','plan.active':'Pro actif',
-'plan.lockedToast':'Fonction Pro. Réservez-la au prix de lancement (9 $).','plan.noKey':'Les codes Pro ne sont pas encore émis — ils arrivent avec le paiement.','plan.keyAsk':'Saisissez votre code Pro','plan.badKey':'Ce code ne correspond pas.','plan.keyLink':'Vous avez déjà un code Pro ?','bk.resetQ':'Cela efface les données StaySheet de ce navigateur. Continuer ?'
+'plan.lockedToast':'Fonction Pro. Réservez-la au prix de lancement (9 $).','plan.noKey':'Les codes Pro ne sont pas encore émis — ils arrivent avec le paiement.','plan.keyAsk':'Saisissez votre code Pro','plan.badKey':'Ce code ne correspond pas.','plan.keyLink':'Vous avez déjà un code Pro ?','bk.resetQ':'Cela efface les données StaySheet de ce navigateur. Continuer ?',
+'cross.allergen.before':"Si vous vendez le petit-déjeuner ou les desserts emballés, l'étiquetage des allergènes s'applique aussi :",
+'cross.allergen.after':'— tableau des allergènes et étiquettes',
 }
 };
 var L={
