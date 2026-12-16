@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StaySheet — 다국어 하우스룰·숙박자 명부·게스트 가이드 생성기</title>
+<meta name="description" content="숙소 안내문과 하우스룰, 숙박자 명부를 필요한 언어로 인쇄하는 도구입니다. 일본·한국·프랑스·스페인 명부 서식, A4/A5 인쇄, 브라우저에서만 동작합니다.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="canonical" href="https://ktown999.github.io/staysheet/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StaySheet">
+<meta property="og:url" content="https://ktown999.github.io/staysheet/">
+<meta property="og:title" content="StaySheet — 다국어 하우스룰·숙박자 명부 생성기">
+<meta property="og:description" content="숙소 안내문·하우스룰·숙박자 명부를 5개 언어로 인쇄. 일본·한국·프랑스·스페인 명부 서식, A4/A5 인쇄, 오프라인 동작.">
+<meta property="og:image" content="https://ktown999.github.io/staysheet/assets/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StaySheet — 숙소 안내문과 숙박자 명부를 5개 언어로">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StaySheet — 다국어 하우스룰·숙박자 명부">
+<meta name="twitter:description" content="숙소 안내문·하우스룰 카드·숙박자 명부를 5개 언어로. 브라우저에서만 동작.">
+<meta name="twitter:image" content="https://ktown999.github.io/staysheet/assets/og-1200x630.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F6B58'/%3E%3Cpath d='M8 15.5 16 8l8 7.5V24a1 1 0 0 1-1 1h-5v-6h-4v6H9a1 1 0 0 1-1-1z' fill='%23F4F1EA'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"StaySheet","url":"https://ktown999.github.io/staysheet/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":["ko","en","ja","zh","fr"],"description":"Short-term rental hosts print a multilingual guest guide, house-rules card and legal guest register in five languages. Runs entirely in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"COREBRIDGE","email":"bridgeco31@gmail.com"}}
+</script>
+<style>:root{--bg:#F4F1EA;--bg2:#FAF8F3;--panel:#FFFEFA;--panel2:#F6F2E9;--line:#E2DACC;--line2:#CDC3B0;--ink:#16211E;--ink2:#54615B;--ink3:#8A928C;--acc:#1F6B58;--acc2:#E4EFEA;--acc3:#14463A;--clay:#B4703C;--warn:#8A5A12;--warnbg:#FBF1DC;--bad:#A33F36;--badbg:#FAEAE7;--r:14px;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Malgun Gothic",sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Nanum Myeongjo",serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(720px 360px at 6% -8%,rgba(31,107,88,.08),transparent 70%),radial-gradient(680px 400px at 98% 0%,rgba(180,112,60,.07),transparent 72%)}h1,h2,h3{margin:0;line-height:1.24;letter-spacing:-.015em;font-weight:650}p{margin:0}button{font:inherit;color:inherit}a{color:var(--acc)}.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:1}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.skip{position:absolute;left:-9999px;top:0;background:var(--acc);color:#fff;padding:10px 14px;border-radius:0 0 8px 0;z-index:99}.skip:focus{left:0}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.mono{font-family:var(--mono)}.appbar{position:sticky;top:0;z-index:40;background:rgba(244,241,234,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;gap:12px;height:62px}.brand{display:flex;align-items:center;gap:10px;min-width:0}.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(160deg,#2a7f69,#155245);flex:none}.bname{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:-.01em}.ver{font:600 10px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);border:1px solid var(--line2);border-radius:999px;padding:4px 7px;background:var(--panel)}.bar-right{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}.offline{display:none;align-items:center;gap:6px;font:600 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--acc)}.offline i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(31,107,88,.14)}@media(min-width:900px){.offline{display:inline-flex}}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);padding:9px 13px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .06s}.btn:hover{background:#fff;border-color:#b7ab95}.btn:active{transform:translateY(1px)}.btn.primary{background:linear-gradient(180deg,#277d67,#17604F);color:#fff;border-color:#16574A}.btn.primary:hover{filter:brightness(1.07)}.btn.ghost{background:transparent}.btn.small{padding:6px 9px;font-size:12.5px;border-radius:9px}.btn.link{border:0;background:none;padding:4px 2px;color:var(--acc);text-decoration:underline;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}.btn svg{flex:none}.hero{padding:28px 0 4px}.hero h1{font-family:var(--serif);font-size:clamp(23px,3.1vw,35px);letter-spacing:-.022em;max-width:38ch;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}.hero h1 em{font-style:normal;color:var(--acc);border-bottom:3px solid rgba(31,107,88,.22)}.lede{margin-top:11px;color:var(--ink2);font-size:15.5px;max-width:76ch}.trust{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0;padding:0;list-style:none}.trust li{font:600 10.5px/1 var(--mono);letter-spacing:.03em;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:rgba(255,255,255,.55)}.tabs{display:flex;gap:4px;margin:18px 0 0;padding:5px;background:var(--panel2);border:1px solid var(--line);border-radius:13px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:var(--ink2);padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;min-height:42px}.tab .n{font:600 10px/1 var(--mono);color:var(--ink3);border:1px solid var(--line2);border-radius:5px;padding:3px 4px}.tab:hover{background:rgba(255,255,255,.7);color:var(--ink)}.tab[aria-selected="true"]{background:var(--panel);color:var(--acc3);box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--line)}.tab[aria-selected="true"] .n{color:var(--acc);border-color:rgba(31,107,88,.4);background:var(--acc2)}@media(max-width:760px){.tab{flex:0 0 auto}}.view{display:none;padding:18px 0 4px}.view.on{display:block}.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}.card,.bcard{min-width:0}@media(min-width:940px){.g2{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px}.card+.card{margin-top:14px}.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}.card h2{font-size:16.5px}.card h3{font-size:14px}.sub{color:var(--ink2);font-size:13px;margin:5px 0 0}.count{margin-left:auto;font:600 11.5px/1 var(--mono);letter-spacing:.04em;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:5px 8px;background:var(--panel2);white-space:nowrap}.badge{font:600 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--acc);background:var(--acc2);border:1px solid rgba(31,107,88,.22);border-radius:999px;padding:5px 8px}.badge.warn{color:var(--warn);background:var(--warnbg);border-color:rgba(138,90,18,.25)}.fields{display:grid;gap:12px;margin-top:12px}@media(min-width:600px){.fields.two{grid-template-columns:1fr 1fr}}.fld{display:flex;flex-direction:column;gap:5px;min-width:0}.fld>span{font-size:11.5px;font-weight:650;letter-spacing:.03em;text-transform:uppercase;color:var(--ink3)}.inp,.sel{width:100%;border:1px solid var(--line2);background:#fff;border-radius:9px;padding:9px 10px;font:inherit;font-size:14px;color:var(--ink);min-height:40px}.inp::placeholder{color:#a8a294}.inp:focus,.sel:focus{outline:2px solid rgba(31,107,88,.32);outline-offset:1px;border-color:var(--acc)}textarea.inp{resize:vertical;min-height:64px;line-height:1.5}.sel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2354615B' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}.sel-sm{min-height:34px;padding:6px 26px 6px 9px;font-size:12.5px;border-radius:8px;width:auto}.inline{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.law{font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.5}.tw{overflow-x:auto;margin-top:8px}.tw table{min-width:560px}.src{font-size:11.5px;color:var(--ink3);margin-top:10px;line-height:1.55;word-break:break-word}.src a{color:var(--ink2)}.hr{height:1px;background:var(--line);border:0;margin:14px 0}.addrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.addrow .inp{flex:1 1 200px;min-width:0}.addrow .sel{flex:0 1 140px;width:auto}.items{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.irow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:start;border:1px solid var(--line);border-radius:11px;padding:9px 10px;background:#fff}.irow.off{background:var(--panel2)}.irow.off .imain{opacity:.62}.ord{display:flex;flex-direction:column;gap:2px;padding-top:2px}.ord button{border:1px solid var(--line);background:var(--panel2);border-radius:6px;width:22px;height:19px;font-size:10px;line-height:1;cursor:pointer;color:var(--ink2);display:grid;place-items:center;padding:0}.ord button:hover{background:#fff;border-color:var(--line2)}.imain{min-width:0;display:grid;gap:6px}.imain>.inp{font-weight:600;min-height:34px;padding:6px 8px}.imetax{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.imetax .sel{width:auto;min-height:30px;padding:4px 24px 4px 8px;font-size:12px;border-radius:7px;background-color:var(--panel2);border-color:transparent}.imetax .own{font-size:11px;color:var(--clay);font-weight:600}.irts{display:flex;align-items:center;gap:8px;padding-top:2px}.tgl{position:relative;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:12px;color:var(--ink2)}.tgl input{width:18px;height:18px;accent-color:var(--acc);margin:0;flex:none}.del{border:1px solid transparent;background:transparent;color:var(--ink3);border-radius:7px;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;font-size:14px}.del:hover{color:var(--bad);background:var(--badbg);border-color:rgba(163,63,54,.2)}.emptylist{margin:16px 0 0;padding:24px 16px;text-align:center;border:1px dashed var(--line2);border-radius:11px;color:var(--ink3);font-size:13.5px;background:var(--panel2)}.banner{display:none;margin-top:12px;border:1px solid rgba(138,90,18,.28);background:var(--warnbg);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#6b4705;line-height:1.5}.banner.on{display:block}.banner b{color:#553800}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}.seg button{border:0;background:transparent;padding:7px 11px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;min-height:34px}.seg button:hover{color:var(--ink);background:rgba(255,255,255,.7)}.seg button[aria-pressed="true"]{background:#fff;color:var(--acc3);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}.seg button:disabled{opacity:.45;cursor:not-allowed}.preview-frame{margin-top:14px;background:#E7E2D6;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;max-height:80vh}.pvwrap{transform-origin:top left;transition:transform .1s ease}.hintline{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink3);margin-top:10px}.hintline span{border:1px solid var(--line);border-radius:999px;padding:4px 8px;background:var(--panel2)}.msgcard{border:1px solid var(--line);border-radius:11px;background:#fff;padding:12px;margin-top:10px}.msgcard h4{margin:0 0 6px;font-size:13px;letter-spacing:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.msgcard h4 .badge{margin-left:auto}.msgcard textarea{width:100%;min-height:92px;border:1px solid var(--line2);border-radius:8px;padding:8px 9px;font:12.5px/1.55 var(--mono);background:var(--panel2);color:var(--ink);resize:vertical}.bgrid{display:grid;gap:14px}@media(min-width:720px){.bgrid{grid-template-columns:1fr 1fr}}.bcard{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel2)}.bcard h3{margin-bottom:4px;font-size:14px}.bcard p{font-size:12.5px;color:var(--ink2);margin:4px 0 10px;line-height:1.5}.disc{border-left:3px solid var(--clay);background:#FBF3E8;border-radius:0 9px 9px 0;padding:11px 13px;font-size:12.5px;color:#6d4a26;line-height:1.55}.pricing{margin:26px 0 0;padding:22px 0 6px;border-top:1px solid var(--line)}.pricing h2{font-family:var(--serif);font-size:22px}.plans{display:grid;gap:14px;margin-top:16px}@media(min-width:820px){.plans{grid-template-columns:1fr 1fr}}.plan{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 17px;display:flex;flex-direction:column}.plan.pro{border-color:rgba(31,107,88,.34);box-shadow:0 8px 26px -18px rgba(20,70,58,.55)}.plan-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.plan h3{font-size:15px}.price{font-family:var(--serif);font-size:26px;letter-spacing:-.02em;margin:2px 0 0}.price small{font-family:var(--sans);font-size:12px;color:var(--ink3);letter-spacing:0;font-weight:600}.plan ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:13px;color:var(--ink2)}.plan li{display:flex;gap:8px;align-items:flex-start;line-height:1.45}.plan li::before{content:"·";color:var(--acc);font-weight:800;font-size:18px;line-height:1;margin-top:-1px}.plan-foot{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:8px}.tiny{font-size:11.5px;color:var(--ink3);line-height:1.5}.soon{display:inline-flex;align-items:center;gap:6px;font:600 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--warn);background:var(--warnbg);border:1px solid rgba(138,90,18,.25);border-radius:999px;padding:5px 8px}.foot{margin-top:26px;border-top:1px solid var(--line);padding:20px 0 40px;background:rgba(255,255,255,.45)}.foot-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px;font-size:12px;color:var(--ink3)}.foot-row .brandline{font-family:var(--serif);font-weight:700;color:var(--ink2);font-size:13.5px}.foot-row a{color:var(--ink2)}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#1B2420;color:#FFFDF6;padding:10px 15px;border-radius:10px;font-size:13px;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}.print-only{display:none}.sheet{background:#fff;color:#182420;width:210mm;min-height:297mm;padding:14mm 14mm 12mm;display:flex;flex-direction:column;border:1px solid #ddd;box-shadow:0 10px 30px -18px rgba(0,0,0,.4);font-family:var(--sans)}.sheet[data-doc="card"],.sheet[data-doc="checkin"]{width:148mm;min-height:210mm;padding:11mm 10mm}.sh-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;border-bottom:1.2pt solid #182420;padding-bottom:3mm;margin-bottom:5mm}.sh-kicker{font:600 6.8pt/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#6B7A72}.sh-title{font-family:var(--serif);font-size:20pt;line-height:1.1;margin:1.6mm 0 0;letter-spacing:-.01em;word-break:break-word}.sh-sub{font-size:8.6pt;color:#4A5A52;margin-top:1.2mm}.sh-addr{font-size:8pt;line-height:1.5;text-align:right;color:#3B4A43;max-width:64mm;word-break:break-word}.sh-addr b{display:block;font-size:8.4pt;color:#182420}.sh-info{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6mm;margin-bottom:4.5mm}.sh-cell{border:.6pt solid #CFD8D2;border-radius:1.6mm;padding:2.2mm 2.6mm;background:#F7FAF8}.sh-cell .k{font:600 6.4pt/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#6B7A72}.sh-cell .v{font-size:10pt;font-weight:650;margin-top:1mm;word-break:break-word;line-height:1.3}.sh-cell .v small{display:block;font-weight:500;font-size:7.6pt;color:#4A5A52}.sh-welcome{font-family:var(--serif);font-size:13pt;margin:0 0 2.5mm;line-height:1.35}.sh-sec{margin-bottom:4mm}.sh-sec h3{font:650 7.6pt/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#1F6B58;margin:0 0 2mm;padding-bottom:1.1mm;border-bottom:.5pt solid #D7DFDA}.sh-sec p{font-size:9pt;line-height:1.5;color:#2A3833;white-space:pre-wrap;word-break:break-word}.sh-rules{margin:0;padding:0;list-style:none;columns:2;column-gap:6mm}.sh-rules.one{columns:1}.sh-rules li{break-inside:avoid;font-size:8.8pt;line-height:1.42;margin:0 0 2mm;padding-left:5.4mm;position:relative;color:#22302B}.sh-rules li .n{position:absolute;left:0;top:.3mm;font:700 7pt/1 var(--mono);color:#1F6B58}.sh-grow{flex:1 1 auto;min-height:4mm}.sheet .sh-rules.one{columns:auto;display:flex;flex-direction:column;justify-content:space-evenly;flex:1 1 auto;min-height:0}.sheet .sh-rules.one li{margin-bottom:0}.sheet[data-doc="card"] .sh-rules.xl li{font-size:13pt;line-height:1.5}.sheet[data-doc="card"] .sh-rules.lg li{font-size:11.4pt;line-height:1.45}.sheet[data-doc="checkin"] .sh-rules.lg li{font-size:11pt;line-height:1.45}.sh-foot{margin-top:auto;border-top:.5pt solid #CFD8D2;padding-top:2mm;font-size:6.4pt;line-height:1.5;color:#5A6A62;display:flex;justify-content:space-between;gap:6mm}.sh-foot b{color:#3B4A43}.sh-note{font-size:7pt;color:#5A6A62;line-height:1.45;margin-top:2mm}.sh-chk ul{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 6mm;list-style:none;margin:0;padding:0}.sh-chk li{font-size:9pt;line-height:1.35;padding-left:6.4mm;position:relative;color:#22302B}.sh-chk li::before{content:"";position:absolute;left:0;top:.7mm;width:3.4mm;height:3.4mm;border:.7pt solid #7A8A82;border-radius:.7mm}.sh-big{font-family:var(--serif);font-size:17pt;line-height:1.15;margin:0 0 2.5mm;letter-spacing:-.01em}.sheet[data-doc="checkin"] .sh-info{grid-template-columns:1fr 1fr;gap:2.6mm}.sheet[data-doc="register"] .sh-title{font-size:18pt}.reg-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:7.2pt;height:178mm}.reg-table th,.reg-table td{border:.6pt solid #B9C3BD;padding:1.6mm 1.2mm;vertical-align:middle}.reg-table thead th{background:#F1F5F3;font-weight:650;text-align:left;line-height:1.25}.reg-table thead th small{display:block;font-weight:500;color:#6B7A72;font-size:6pt;letter-spacing:.02em}.reg-table td.no{text-align:center;color:#6B7A72;font-family:var(--mono);font-size:6.8pt}.reg-table tr{break-inside:avoid}.reg-table thead{display:table-header-group}.reg-legal{border:.6pt solid #CFD8D2;background:#F7FAF8;border-radius:1.6mm;padding:2.4mm 2.8mm;font-size:7.2pt;line-height:1.5;color:#2A3833;margin-bottom:4mm}.reg-legal b{font-size:8pt}.reg-legal span{display:block;color:#5A6A62;font-size:6.8pt;margin-top:.8mm}.sheet[data-theme="warm"]{background:#FFFCF4;color:#2B2016}.sheet[data-theme="warm"] .sh-head,.sheet[data-theme="warm"] .sh-foot{border-color:#7A5530}.sheet[data-theme="warm"] .sh-cell{background:#FBF3E4;border-color:#D9C4A2}.sheet[data-theme="warm"] .sh-sec h3{color:#8A5326;border-color:#E0CDAE}.sheet[data-theme="warm"] .sh-rules li .n{color:#8A5326}.sheet[data-theme="warm"] .reg-table th,.sheet[data-theme="warm"] .reg-table td{border-color:#C9B08A}.sheet[data-theme="warm"] .reg-table thead th{background:#F5E9D6}.sheet[data-theme="warm"] .reg-legal{background:#FBF3E4;border-color:#D9C4A2}.sheet[data-theme="mono"]{background:#fff;color:#111}.sheet[data-theme="mono"] .sh-head,.sheet[data-theme="mono"] .sh-foot{border-color:#111}.sheet[data-theme="mono"] .sh-cell{background:#F4F4F4;border-color:#C9C9C9}.sheet[data-theme="mono"] .sh-sec h3{color:#111;border-color:#111}.sheet[data-theme="mono"] .sh-rules li .n{color:#111}.sheet[data-theme="mono"] .reg-table th,.sheet[data-theme="mono"] .reg-table td{border-color:#B5B5B5}.sheet[data-theme="mono"] .reg-table thead th{background:#EDEDED}.sheet[data-theme="mono"] .reg-legal{background:#F4F4F4;border-color:#C9C9C9}.sheet.pro-lock{position:relative;overflow:hidden}.sheet.pro-lock::after{content:"STAYSHEET PRO · PREVIEW";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-26deg);font:800 30pt/1 var(--mono);letter-spacing:.08em;color:rgba(31,107,88,.1);white-space:nowrap;pointer-events:none;z-index:5}.plan a.btn{text-decoration:none}@media print{html,body{background:#fff;margin:0;padding:0}body::before{display:none}.app,.toast,.skip{display:none!important}.print-only{display:block!important}#printSheet{display:block!important}#printSheet .sheet{border:0!important;box-shadow:none!important;width:auto!important;min-height:0!important;padding:0!important;margin:0!important}#printSheet .sheet[data-doc="guide"],#printSheet .sheet[data-doc="register"]{min-height:calc(297mm - 24mm)!important}#printSheet .sheet[data-doc="card"],#printSheet .sheet[data-doc="checkin"]{min-height:calc(210mm - 20mm)!important}#printSheet .sheet+.sheet{break-before:page;page-break-before:always}}@media(max-width:520px){.bar{gap:8px;height:56px}.ver{display:none}.bname{font-size:16px}.bar-right .btn.primary span{display:none}.bar-right .btn.primary{padding:9px 10px}}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+</head>
+<body>
+<div class="app">
+<a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
+<header class="appbar">
+  <div class="wrap bar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F4F1EA" stroke-width="1.7" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></span>
+      <span class="bname">StaySheet</span>
+      <span class="ver">v1.0</span>
+    </div>
+    <div class="bar-right">
+      <span class="offline"><i></i><span data-i18n="app.offline">오프라인 동작</span></span>
+      <label class="inline" for="uiLang">
+        <span class="sr" data-i18n="app.uiLang">화면 언어</span>
+        <select id="uiLang" class="sel sel-sm" aria-label="Language"></select>
+      </label>
+      <button class="btn primary" data-act="print" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-6h16v6h-2M8 14h8v7H8z"/></svg>
+        <span data-i18n="print.button">인쇄 / PDF</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1 data-i18n-html="app.hero">숙소 안내문·하우스룰·<em>숙박자 명부</em>까지, 5개 언어로.</h1>
+    <p class="lede" data-i18n="app.lede">숙소 정보를 한 번 입력하면 A4 게스트 가이드, A5 룰 카드, 체크인 카드, 국가별 숙박자 명부가 출력 언어 5종으로 생성됩니다. 모든 데이터는 브라우저 안에만 저장됩니다.</p>
+    <ul class="trust">
+      <li data-i18n="app.t1">외부 요청 0건</li>
+      <li data-i18n="app.t2">계정·설치 없음</li>
+      <li data-i18n="app.t3">오프라인 · file:// 동작</li>
+      <li data-i18n="app.t4">명부 값은 저장·전송 안 함</li>
+    </ul>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="StaySheet">
+    <button class="tab" role="tab" id="t-prop" aria-controls="view-prop" data-tab="prop" aria-selected="true"><span class="n">01</span><span data-i18n="nav.prop">숙소</span></button>
+    <button class="tab" role="tab" id="t-rules" aria-controls="view-rules" data-tab="rules" aria-selected="false"><span class="n">02</span><span data-i18n="nav.rules">하우스룰</span></button>
+    <button class="tab" role="tab" id="t-reg" aria-controls="view-reg" data-tab="reg" aria-selected="false"><span class="n">03</span><span data-i18n="nav.reg">숙박자 명부</span></button>
+    <button class="tab" role="tab" id="t-print" aria-controls="view-print" data-tab="print" aria-selected="false"><span class="n">04</span><span data-i18n="nav.print">인쇄·메시지</span></button>
+    <button class="tab" role="tab" id="t-backup" aria-controls="view-backup" data-tab="backup" aria-selected="false"><span class="n">05</span><span data-i18n="nav.backup">백업</span></button>
+  </nav>
+
+  <main id="main">
+    <!-- ============ 01 숙소 ============ -->
+    <section class="view on" id="view-prop" role="tabpanel" aria-labelledby="t-prop">
+      <div class="grid g2">
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="prop.title">숙소 정보</h2>
+              <span class="count" id="propFill">0 / 8</span>
+            </div>
+            <p class="sub" data-i18n="prop.sub">여기에 입력한 값이 모든 인쇄물에 그대로 들어갑니다. 값은 이 브라우저에만 저장되고 어디로도 전송되지 않습니다.</p>
+            <div class="fields two">
+              <label class="fld"><span data-i18n="prop.name">숙소 이름 *</span><input class="inp" data-p="name" maxlength="60" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="prop.type">숙소 유형</span><select class="sel" data-p="type" id="propType"></select></label>
+              <label class="fld"><span data-i18n="prop.host">호스트 이름</span><input class="inp" data-p="host" maxlength="40" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="prop.city">도시 / 지역</span><input class="inp" data-p="city" maxlength="40" autocomplete="off"></label>
+              <label class="fld" style="grid-column:1/-1"><span data-i18n="prop.address">주소</span><input class="inp" data-p="address" maxlength="120" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="prop.station">최근접 역 / 정류장</span><input class="inp" data-p="station" maxlength="80" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="prop.contact">연락 방법</span><input class="inp" data-p="contact" maxlength="80" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="prop.checkin">체크인</span><input class="inp" data-p="checkin" maxlength="30" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="prop.checkout">체크아웃</span><input class="inp" data-p="checkout" maxlength="30" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="prop.wifiSsid">와이파이 이름 (SSID)</span><input class="inp" data-p="wifi" maxlength="40" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="prop.wifiPass">와이파이 비밀번호</span><input class="inp" data-p="wifipass" maxlength="40" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="prop.entry">출입 방법 (락박스·도어락)</span><input class="inp" data-p="entry" maxlength="100" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="prop.parking">주차</span><input class="inp" data-p="parking" maxlength="60" autocomplete="off"></label>
+              <label class="fld" style="grid-column:1/-1"><span data-i18n="prop.access">오시는 길 (여러 줄 가능)</span><textarea class="inp" data-p="access" rows="3" maxlength="500"></textarea></label>
+              <label class="fld" style="grid-column:1/-1"><span data-i18n="prop.note">기타 안내 (쓰레기 배출일, 조용한 시간 등)</span><textarea class="inp" data-p="note" rows="2" maxlength="300"></textarea></label>
+              <label class="fld"><span data-i18n="prop.lic">신고·등록번호 (인쇄물에 표시)</span><input class="inp" data-p="lic" maxlength="60" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="prop.evac">대피 경로 · 소화기 위치</span><input class="inp" data-p="evac" maxlength="160" autocomplete="off"></label>
+              <label class="fld" style="grid-column:1/-1"><span data-i18n="prop.brand">브랜드 한 줄 (Pro · 인쇄물 하단)</span><input class="inp" data-p="brand" maxlength="60" autocomplete="off"></label>
+            </div>
+            <div class="toolbar">
+              <button class="btn small" data-act="sample" type="button" data-i18n="prop.sample">예시 값 채우기</button>
+              <button class="btn small ghost" data-act="clear-prop" type="button" data-i18n="prop.clear">숙소 정보 비우기</button>
+            </div>
+            <div class="src" data-i18n="prop.privacy">입력값은 브라우저 localStorage에만 저장됩니다. 숙박자 명부의 게스트 개인정보는 앱이 저장하지 않으며, 명부는 빈 양식으로만 인쇄됩니다.</div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-head"><h2 data-i18n="prop.check">인쇄 전 점검</h2></div>
+            <p class="sub" data-i18n="prop.checkSub">비어 있는 항목은 인쇄물에서 빈칸으로 나옵니다. 아래는 지금 상태입니다.</p>
+            <div class="warns" id="propWarns" style="display:grid;gap:6px;margin-top:12px"></div>
+          </div>
+          <div class="card">
+            <h3 data-i18n="prop.tipTitle">이렇게 쓰면 좋습니다</h3>
+            <div class="hintline" style="margin-top:8px">
+              <span data-i18n="prop.tip1">체크인: 15:00 이후</span>
+              <span data-i18n="prop.tip2">출입: 락박스 4자리</span>
+              <span data-i18n="prop.tip3">연락: 예약 메시지</span>
+            </div>
+            <div class="law" data-i18n="prop.tipBody">전화번호는 인쇄물에 넣지 않는 것을 권합니다. 예약 플랫폼 메시지·이메일처럼 기록이 남는 창구를 쓰면 분쟁 때 근거가 됩니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 하우스룰 ============ -->
+    <section class="view" id="view-rules" role="tabpanel" aria-labelledby="t-rules">
+      <div class="grid g2">
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="rules.title">하우스룰</h2>
+              <span class="count" id="ruleCount">0 / 15</span>
+            </div>
+            <p class="sub" data-i18n="rules.sub">프리셋 15종에는 5개 언어 문구가 들어 있습니다. 켜고 끄고 순서를 바꾸면 인쇄물에 그 순서대로 나옵니다.</p>
+            <div class="banner" id="ruleBanner"></div>
+            <ul class="items" id="ruleList"></ul>
+            <div class="addrow">
+              <input class="inp" id="newRule" maxlength="120" autocomplete="off" data-i18n-ph="rules.addPh" placeholder="직접 룰 추가 (모든 언어에서 같은 문장으로 출력)">
+              <select class="sel" id="newCat" aria-label="category"></select>
+              <button class="btn small" data-act="add-rule" type="button" data-i18n="rules.add">추가</button>
+            </div>
+            <div class="toolbar">
+              <button class="btn small ghost" data-act="rules-all" type="button" data-i18n="rules.all">프리셋 전체 켜기</button>
+              <button class="btn small ghost" data-act="rules-none" type="button" data-i18n="rules.none">프리셋 모두 끄기</button>
+            </div>
+            <div class="src" data-i18n="rules.ownNote">프리셋 문구를 직접 고치면 그 문장이 모든 출력 언어에 공통으로 쓰입니다(번역 자동 생성 없음). 프리셋으로 되돌리려면 문구를 비우면 됩니다.</div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="rules.preview">게스트가 읽게 될 문구</h2>
+              <select class="sel sel-sm" id="rulesLang" aria-label="output language"></select>
+            </div>
+            <p class="sub" data-i18n="rules.previewSub">선택한 출력 언어로 인쇄물에 들어갈 룰입니다.</p>
+            <ol class="items" id="rulesPreview" style="counter-reset:none"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ 03 숙박자 명부 ============ -->
+    <section class="view" id="view-reg" role="tabpanel" aria-labelledby="t-reg">
+      <div class="grid g2">
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="reg.title">숙박자 명부</h2>
+              <span class="count" id="regMeta">A4</span>
+            </div>
+            <p class="sub" data-i18n="reg.sub">국가를 고르면 그 나라 서식과 법적 근거·보존기간이 명부 상단에 함께 인쇄됩니다. 명부는 빈 양식으로만 생성되며 게스트 정보는 앱에 저장되지 않습니다.</p>
+            <div class="fields two">
+              <label class="fld"><span data-i18n="reg.country">국가 · 근거</span><select class="sel" id="regCountry"></select></label>
+              <label class="fld"><span data-i18n="reg.rows">한 페이지 행 수</span><select class="sel" id="regRows"></select></label>
+            </div>
+            <div class="reg-legal" id="regLegal" style="margin-top:13px"></div>
+            <div class="toolbar">
+              <button class="btn small" data-act="print-reg" type="button" data-i18n="reg.print">명부 인쇄 / PDF</button>
+              <button class="btn small ghost" data-act="csv-reg" type="button" data-i18n="reg.csv">명부 CSV 템플릿</button>
+            </div>
+            <div class="banner on" style="border-color:rgba(138,90,18,.28)" data-i18n="reg.warn">명부 양식과 보존기간은 국가·지자체·영업 형태에 따라 다릅니다. 인쇄 전 관할 기관의 최신 안내를 확인하세요. 이 도구는 법적 자문이 아닙니다.</div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-head"><h2 data-i18n="reg.colsTitle">명부에 들어가는 항목</h2><span class="count" id="regColCount">9</span></div>
+            <p class="sub" data-i18n="reg.colsSub">선택한 국가 서식의 열 구성입니다. 칸 폭은 A4 세로에 맞춰 자동 배분됩니다.</p>
+            <div class="tw"><table class="srcTable" id="regCols" aria-label="register columns"></table></div>
+            <div class="disc" style="margin-top:12px" data-i18n="reg.keep">작성한 명부는 잠금 보관하고, 보존기간이 지나면 파기하세요. 여권 사본을 함께 보관할 경우 개인정보 보호 조치(잠금·암호화)가 필요합니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 인쇄·메시지 ============ -->
+    <section class="view" id="view-print" role="tabpanel" aria-labelledby="t-print">
+      <div class="grid g2">
+        <div>
+          <div class="card">
+            <div class="card-head"><h2 data-i18n="pr.title">문서 · 언어 · 테마</h2></div>
+            <div class="seg" id="docSeg" role="group" aria-label="document"></div>
+            <div class="fields two" style="margin-top:14px">
+              <label class="fld"><span data-i18n="pr.lang">출력 언어</span><select class="sel" id="outLang"></select></label>
+              <div class="fld"><span data-i18n="pr.theme">테마</span><div class="seg" id="themeSeg" role="group" aria-label="theme"></div></div>
+            </div>
+            <div class="toolbar">
+              <button class="btn primary" data-act="print" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-6h16v6h-2M8 14h8v7H8z"/></svg>
+                <span data-i18n="print.button">인쇄 / PDF</span>
+              </button>
+              <button class="btn small ghost" data-act="toggle-size" type="button" data-i18n="pr.actual">실물 크기로 보기</button>
+            </div>
+            <div class="hintline">
+              <span data-i18n="pr.h1">브라우저 인쇄에서 "PDF로 저장"</span>
+              <span data-i18n="pr.h2">머리글·바닥글 끄기 권장</span>
+              <span data-i18n="pr.h3">용지는 A4 / A5 자동</span>
+            </div>
+            <div class="banner" id="printBanner"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2 data-i18n="pr.msgs">메시지 템플릿</h2><span class="count" id="msgLang">KO</span></div>
+            <p class="sub" data-i18n="pr.msgsSub">예약 플랫폼 메시지로 바로 붙여넣을 수 있는 체크인·와이파이·체크아웃 안내입니다. 숙소 정보가 자동으로 채워집니다.</p>
+            <div id="msgBox"></div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-head"><h2 data-i18n="pr.preview">미리보기</h2><span class="count" id="pvMeta">A4 · 210×297</span></div>
+            <div class="preview-frame" id="pvFrame">
+              <div class="pvbox" id="pvBox"><div class="pvwrap" id="pvWrap"></div></div>
+            </div>
+            <div class="hintline">
+              <span data-i18n="pr.p1">인쇄 결과와 같은 비율</span>
+              <span data-i18n="pr.p2">테마 3종</span>
+              <span data-i18n="pr.p3">5개 언어</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 백업 ============ -->
+    <section class="view" id="view-backup" role="tabpanel" aria-labelledby="t-backup">
+      <div class="bgrid">
+        <div class="bcard">
+          <h3 data-i18n="bk.json">JSON 백업 (전체)</h3>
+          <p data-i18n="bk.jsonD">숙소 정보·룰·출력 설정을 파일 하나로 저장합니다. 같은 파일로 다른 기기에서 그대로 복원할 수 있습니다.</p>
+          <button class="btn small" data-act="exp-json" type="button" data-i18n="bk.exp">JSON 내보내기</button>
+        </div>
+        <div class="bcard">
+          <h3 data-i18n="bk.imp">JSON 복원</h3>
+          <p data-i18n="bk.impD">내보낸 JSON 파일을 선택하면 현재 내용을 대체합니다.</p>
+          <label class="fld"><span class="sr" data-i18n="bk.imp">JSON 복원</span><input class="inp" type="file" id="impFile" accept=".json,application/json"></label>
+        </div>
+        <div class="bcard">
+          <h3 data-i18n="bk.csvR">룰 CSV</h3>
+          <p data-i18n="bk.csvRD">지금 켜져 있는 룰을 현재 출력 언어로 CSV 저장합니다. 번역 의뢰·검수용으로 쓰기 좋습니다.</p>
+          <button class="btn small" data-act="csv-rules" type="button" data-i18n="bk.exp">CSV 내보내기</button>
+        </div>
+        <div class="bcard">
+          <h3 data-i18n="bk.csvReg">명부 CSV 템플릿</h3>
+          <p data-i18n="bk.csvRegD">선택한 국가 서식의 열 제목과 빈 행 20개를 CSV로 내보냅니다. 엑셀로 관리하고 싶을 때 사용하세요.</p>
+          <button class="btn small" data-act="csv-reg" type="button" data-i18n="bk.exp">CSV 내보내기</button>
+        </div>
+        <div class="bcard">
+          <h3 data-i18n="bk.reset">초기화</h3>
+          <p data-i18n="bk.resetD">이 브라우저에 저장된 StaySheet 데이터만 지웁니다. 다른 사이트 데이터에는 영향이 없습니다.</p>
+          <button class="btn small ghost" data-act="reset" type="button" data-i18n="bk.resetBtn">저장된 데이터 지우기</button>
+        </div>
+        <div class="bcard">
+          <h3 data-i18n="bk.data">데이터 처리</h3>
+          <p data-i18n="bk.dataD">모든 값은 이 브라우저의 localStorage에만 있습니다. 서버·쿠키·분석 도구·외부 요청이 없고, 오프라인에서도 그대로 동작합니다.</p>
+          <div class="tiny mono" id="lsKey"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <h2 data-i18n="plan.title">요금제</h2>
+      <p class="sub" data-i18n="plan.sub">Free로 충분히 인쇄할 수 있고, 다국어·명부·CSV가 필요하면 Pro 한 번으로 끝납니다. 구독이 아닙니다.</p>
+      <div class="plans">
+        <div class="plan">
+          <div class="plan-top"><h3 data-i18n="plan.free">Free</h3><span class="badge" data-i18n="plan.freeTag">₩0 / $0</span></div>
+          <div class="price">₩0</div>
+          <ul>
+            <li data-i18n="plan.f1">숙소 1곳 · 하우스룰 6개</li>
+            <li data-i18n="plan.f2">출력 언어 한국어 · English</li>
+            <li data-i18n="plan.f3">A4 게스트 가이드 · A5 룰 카드 인쇄</li>
+            <li data-i18n="plan.f4">JSON 백업</li>
+          </ul>
+          <div class="plan-foot"><p class="tiny" data-i18n="plan.f5">계정·설치·카드 등록 없이 지금 바로 사용합니다.</p><p class="tiny" data-i18n="plan.f6">인쇄물 하단에 StaySheet Free 표기가 들어갑니다.</p></div>
+        </div>
+        <div class="plan pro">
+          <div class="plan-top"><h3 data-i18n="plan.pro">Pro</h3><span class="badge" data-i18n="plan.proTag">런치가 · 1회 결제</span></div>
+          <div class="price">₩9,900 <small data-i18n="plan.vat">/ $9 · VAT 포함 · 1회</small></div>
+          <ul>
+            <li data-i18n="plan.p1">하우스룰 15개 전체 + 직접 문구 무제한</li>
+            <li data-i18n="plan.p2">출력 언어 5종 (한국어·English·日本語·中文·Français)</li>
+            <li data-i18n="plan.p3">A5 체크인 카드 · A4 숙박자 명부(JP·KR·FR·ES·EN)</li>
+            <li data-i18n="plan.p4">메시지 템플릿 · 룰 CSV · 명부 CSV</li>
+            <li data-i18n="plan.p5">인쇄물 하단 브랜드 한 줄</li>
+          </ul>
+          <div class="plan-foot">
+            <span class="soon" id="planState">결제 연결 준비 중 · 지금은 이메일 예약</span>
+            <a class="btn primary" id="proCta" href="mailto:bridgeco31@gmail.com" data-act="reserve">이메일로 Pro 예약</a>
+            <p class="tiny" data-i18n="plan.p6">Free 인쇄물에는 하단에 StaySheet Free 표기가 들어갑니다. Pro는 표기 없이, 5개 언어·숙박자 명부·CSV까지 인쇄합니다.</p>
+            <p class="tiny" style="margin:0"><button class="btn link" data-act="activate" type="button" data-i18n="plan.keyLink">Pro 코드가 있으신가요?</button></p>
+          </div>
+        </div>
+      </div>
+      <div class="disc" style="margin-top:16px" data-i18n="plan.disc">본 도구는 안내문·명부 양식을 만들어 주는 편집 도구입니다. 각국 법령의 최신 요건과 관할 지자체 안내는 사용자가 확인해야 하며, 이 도구는 법률·세무 자문이 아닙니다.</div>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="disc" data-i18n="foot.disc">StaySheet는 코어브릿지(COREBRIDGE)가 만든 브라우저 로컬 도구입니다. 숙박 인허가·명부 요건은 국가와 지자체에 따라 다르므로 인쇄 전 관할 기관의 최신 안내를 확인하세요. 이 도구는 법적 자문을 대체하지 않습니다.</div>
+    <div class="foot-row">
+      <span class="brandline">코어브릿지 COREBRIDGE</span>
+      <span data-i18n="foot.slogan">대표님과 시장을 이어주는 핵심 파트너, 코어브릿지가 끝까지 책임지고 함께하겠습니다.</span>
+      <span><a href="mailto:bridgeco31@gmail.com">bridgeco31@gmail.com</a></span>
+      <span class="sp"><a href="privacy.html" data-i18n="foot.privacy">개인정보처리방침</a> · <a href="terms.html" data-i18n="foot.terms">이용약관</a></span>
+      <span>© 2026 COREBRIDGE. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<div class="print-only" id="printSheet"></div>
+<script>'use strict';
+var RULES=[
+{id:'quiet',cat:'stay',t:{ko:'22:00~07:00는 조용한 시간입니다. 이웃에게 소리가 가지 않게 해 주세요.',en:'Quiet hours are 22:00–07:00. Please keep the noise down for our neighbours.',ja:'22:00〜7:00は静音時間です。近隣に音が届かないようお願いします。',zh:'22:00–07:00 为安静时间，请勿影响邻居。',fr:'Calme de 22h00 à 7h00. Merci de ne pas déranger le voisinage.'}},
+{id:'smoke',cat:'stay',t:{ko:'실내 흡연 금지입니다. 흡연은 지정된 야외 공간에서만 해 주세요.',en:'No smoking indoors. Please smoke only in the designated outdoor area.',ja:'館内禁煙です。喫煙は指定の屋外スペースでお願いします。',zh:'室内禁烟，请仅在指定室外区域吸烟。',fr:'Non-fumeur à l’intérieur. Merci de fumer uniquement dans l’espace extérieur prévu.'}},
+{id:'shoes',cat:'stay',t:{ko:'현관에서 신발을 벗어 주세요.',en:'Please take off your shoes at the entrance.',ja:'玄関で靴を脱いでお上がりください。',zh:'请在玄关脱鞋。',fr:'Merci de retirer vos chaussures à l’entrée.'}},
+{id:'party',cat:'stay',t:{ko:'파티·행사는 금지입니다. 예약한 인원만 숙박할 수 있습니다.',en:'No parties or events. Only the guests on the booking may stay.',ja:'パーティー・イベントは禁止です。ご予約のお客様のみご宿泊いただけます。',zh:'禁止聚会或活动，仅限预订的住客入住。',fr:'Pas de fêtes ni d’événements. Seules les personnes réservées peuvent séjourner.'}},
+{id:'guests',cat:'stay',t:{ko:'예약하지 않은 방문객의 출입과 숙박을 금합니다.',en:'Unregistered visitors and overnight guests are not allowed.',ja:'ご予約のない方の入室・宿泊はご遠慮ください。',zh:'未经登记的访客不得入内或留宿。',fr:'Les visiteurs non enregistrés et les nuitées supplémentaires ne sont pas autorisés.'}},
+{id:'pets',cat:'stay',t:{ko:'반려동물 동반은 사전 협의가 필요합니다.',en:'Pets require prior approval.',ja:'ペットの同伴は事前のご相談が必要です。',zh:'携带宠物需提前商定。',fr:'Les animaux sont acceptés uniquement avec accord préalable.'}},
+{id:'kitchen',cat:'home',t:{ko:'주방 사용 후에는 설거지와 정리를 해 주세요. 조리기구는 원래 자리에 두어 주세요.',en:'After cooking, please wash up and put the utensils back where they were.',ja:'ご利用後は洗い物と片付けをお願いします。調理器具は元の場所へお戻しください。',zh:'使用厨房后请清洗并归位厨具。',fr:'Après la cuisine, merci de faire la vaisselle et de ranger les ustensiles.'}},
+{id:'bath',cat:'home',t:{ko:'욕실은 공용입니다. 사용 후 물기를 닦고, 샤워는 10분 이내로 해 주세요.',en:'The bathroom is shared. Please wipe it down after use and keep showers under 10 minutes.',ja:'バスルームは共用です。ご使用後は水気を拭き、シャワーは10分以内でお願いします。',zh:'浴室为共用，用后请擦干，淋浴请控制在10分钟内。',fr:'Salle de bain partagée : essuyez après usage, douche de 10 minutes maximum.'}},
+{id:'ac',cat:'home',t:{ko:'에어컨·난방은 사용하지 않을 때 끄고, 창문을 열었을 때는 가동하지 마세요.',en:'Turn off the air conditioning and heating when not in use, and do not run them with the windows open.',ja:'エアコン・暖房はご不在時は停止し、窓を開けたままの運転はおやめください。',zh:'不使用时请关闭空调和暖气，开窗时请勿运行。',fr:'Éteignez la climatisation et le chauffage quand vous sortez, et ne les faites pas tourner fenêtres ouvertes.'}},
+{id:'water',cat:'home',t:{ko:'온수는 나오기까지 잠시 걸립니다. 사용 후에는 수도꼭지를 완전히 잠가 주세요.',en:'Hot water takes a moment to arrive. Please close the taps fully after use.',ja:'お湯が出るまで少し時間がかかります。ご使用後は蛇口をしっかり閉めてください。',zh:'热水需稍等片刻，使用后请关紧水龙头。',fr:'L’eau chaude met un instant à arriver. Refermez bien les robinets après usage.'}},
+{id:'laundry',cat:'home',t:{ko:'세탁기는 09:00~21:00에만 사용해 주세요. 세제는 세탁기 위에 있습니다.',en:'Please use the washing machine between 09:00 and 21:00. Detergent is on top of the machine.',ja:'洗濯機は9:00〜21:00のご利用でお願いします。洗剤は洗濯機の上にあります。',zh:'洗衣机仅可在 09:00–21:00 使用，洗涤剂在洗衣机上方。',fr:'Machine à laver de 9h00 à 21h00. La lessive se trouve au-dessus de la machine.'}},
+{id:'tidy',cat:'out',t:{ko:'나가실 때 설거지·쓰레기 분리배출·창문 닫기·에어컨 끄기를 부탁드립니다.',en:'Before leaving: wash up, sort the rubbish, close the windows and turn off the air conditioning.',ja:'ご出発前に、洗い物・ゴミの分別・窓の施錠・エアコンの停止をお願いします。',zh:'离开前请洗碗、分类垃圾、关窗并关闭空调。',fr:'Avant de partir : vaisselle, tri des déchets, fenêtres fermées, climatisation éteinte.'}},
+{id:'keys',cat:'out',t:{ko:'열쇠는 체크아웃 시 지정된 곳에 반납해 주세요. 분실 시 재제작 비용이 청구될 수 있습니다.',en:'Return the key where indicated at check-out. A lost key may incur a replacement charge.',ja:'鍵はチェックアウト時に指定の場所へご返却ください。紛失の場合は再作成費用を申し受けます。',zh:'退房时请将钥匙放回指定位置，遗失可能收取补制费用。',fr:'Remettez la clé à l’endroit indiqué au départ. Une clé perdue peut être facturée.'}},
+{id:'damage',cat:'out',t:{ko:'오염·파손이 있으면 즉시 알려 주세요. 숨기지 않고 알려 주시면 대부분 정상 마모로 처리합니다.',en:'Please tell us right away about any stain or damage. Reported early, most cases are treated as normal wear.',ja:'汚れ・破損があればすぐにお知らせください。早めのご連絡なら通常の使用範囲として対応します。',zh:'如有污渍或损坏请立即告知，及时说明通常按正常磨损处理。',fr:'Signalez sans attendre toute tache ou dégât : déclaré à temps, cela reste de l’usure normale.'}},
+{id:'safe',cat:'safe',t:{ko:'화재·응급 상황에서는 현지 응급번호로 연락하고 건물 밖으로 대피한 뒤 호스트에게 알려 주세요.',en:'In a fire or emergency, call the local emergency number, leave the building, then tell the host.',ja:'火災・救急の際は現地の緊急番号へ連絡し、屋外へ避難したうえでホストへご連絡ください。',zh:'发生火灾或紧急情况时，请拨打当地紧急电话，撤离建筑后通知房东。',fr:'En cas d’incendie ou d’urgence, appelez le numéro local, sortez du logement puis prévenez l’hôte.'}}
+];
+var CATS=['stay','home','out','safe'];
+var UI_LANGS=[['ko','한국어'],['en','English'],['ja','日本語'],['zh','中文'],['fr','Français']];
+var TYPES=['guesthouse','minpaku','apartment','hanok','villa','hotel'];
+var DOCS=['guide','card','checkin','register','multi'];
+var THEMES=['linen','warm','mono'];
+var REG=[
+{c:'JP',title:'宿泊者名簿',legal:'住宅宿泊事業法 第8条・施行規則 第7条',note:'作成日から3年保存／国内に住所を有しない外国人は国籍・旅券番号を記載し、旅券の写しを保存してください。',intro:'下欄にご記入のうえ、旅券等の身分証明書をご提示ください。',keep:'記入済みの名簿は施錠保管し、保存期間の経過後に破棄してください。',en:'Housing Accommodation Business Act §8 — keep for 3 years. Foreign guests without a Japanese address: record nationality and passport number.',cols:['氏名','国籍','旅券番号','生年月日','性別','住所','宿泊日','署名'],colsEn:['Name','Nationality','Passport no.','Date of birth','Sex','Address','Stay dates','Signature'],widths:[8,9,13,10,6,20,13,10]},
+{c:'KR',title:'숙박자 명부',legal:'문화체육관광부 「외국인관광 도시민박업 업무처리 지침」 참고 9 (숙박일지 작성·비치) / 개인정보보호법 제21조·제30조',note:'외국인 투숙객 명부(숙박일지) 작성·비치. 보존기간: 법령상 고정 기간 없음 — 관할 지자체 안내와 개인정보 처리방침 기준으로 기재 (______).',intro:'아래 칸에 기재해 주시고, 신분증(여권)을 제시해 주세요.',keep:'작성한 명부는 잠금 보관하고, 위에 적은 보존기간이 지나면 파기하세요.',en:'Ministry of Culture, Sports and Tourism guidance for foreigner-only urban guesthouses (Ref. 9, guest log) / Personal Information Protection Act §21, §30 — no fixed statutory retention period: enter the period your district office and privacy policy require.',cols:['성명','국적','여권/외국인등록번호','생년월일','성별','주소','숙박기간','서명'],colsEn:['Name','Nationality','Passport / ARC no.','Date of birth','Sex','Address','Stay dates','Signature'],widths:[9,9,15,10,6,20,13,10]},
+{c:'FR',title:'Registre des voyageurs',legal:'Fiche individuelle de police / registre de l’exploitant',note:'L’obligation et le format dépendent de la commune. Vérifiez auprès de votre mairie ou de la préfecture.',intro:'Merci de remplir les lignes ci-dessous et de présenter votre passeport ou pièce d’identité.',keep:'Conservez les registres remplis sous clé et détruisez-les après la durée légale.',en:'The requirement and format depend on the commune — check with your mairie or préfecture.',cols:['Nom','Nationalité','Pièce / n°','Naissance','Sexe','Domicile','Séjour','Signature'],colsEn:['Surname, first name','Nationality','ID document / no.','Date of birth','Sex','Home address','Stay dates','Signature'],widths:[10,9,13,10,6,20,13,10]},
+{c:'ES',title:'Registro de viajeros',legal:'Real Decreto 933/2021',note:'Registro de viajeros y comunicación a SES.HOSPEDAJES. Conserve los datos según la normativa aplicable.',intro:'Rellene las filas siguientes y muestre su pasaporte o documento de identidad.',keep:'Guarde los registros bajo llave y destrúyalos una vez transcurrido el plazo legal.',en:'Royal Decree 933/2021 — traveler register and SES.HOSPEDAJES reporting. Keep the data as the regulation requires.',cols:['Nombre','Nacionalidad','Documento / n.º','Nacimiento','Sexo','Domicilio','Estancia','Firma'],colsEn:['Name','Nationality','Document / no.','Date of birth','Sex','Address','Stay dates','Signature'],widths:[10,9,14,10,6,19,13,10]},
+{c:'EN',title:'Guest register',legal:'Local registration rules',note:'Registration and retention rules differ by country and city. Check with your local authority before relying on this form.',intro:'Please fill in the rows below and show your passport or ID.',keep:'Keep completed registers locked away and destroy them after the retention period.',en:'Registration and retention rules differ by country and city — check with your local authority.',cols:['Name','Nationality','Passport / ID no.','Date of birth','Sex','Address','Stay dates','Signature'],colsEn:['Name','Nationality','Passport / ID no.','Date of birth','Sex','Address','Stay dates','Signature'],widths:[10,9,15,10,6,19,13,10]}
+];
+var UI={
+ko:{
+'a11y.skip':'본문으로 건너뛰기',
+'app.offline':'오프라인 동작',
+'app.uiLang':'화면 언어',
+'app.hero':'손님께 드릴 안내문과 <em>숙박자 명부</em>를, 필요한 언어로.',
+'app.lede':'숙소 정보를 한 번 정리해 두면, 손님이 읽을 안내문과 인쇄할 명부를 그때그때 뽑아 쓸 수 있습니다. 입력하신 내용은 이 브라우저 밖으로 나가지 않습니다.',
+'app.t1':'광고·추적 없음','app.t2':'가입 없이 사용','app.t3':'인터넷 없어도 동작','app.t4':'명부 내용은 저장하지 않음',
+'nav.prop':'숙소','nav.rules':'하우스룰','nav.reg':'숙박자 명부','nav.print':'인쇄·메시지','nav.backup':'백업',
+'prop.title':'숙소 정보','prop.sub':'여기에 입력한 값이 모든 인쇄물에 그대로 들어갑니다. 값은 이 브라우저에만 저장되고 어디로도 전송되지 않습니다.',
+'prop.name':'숙소 이름 *','prop.type':'숙소 유형','prop.host':'호스트 이름','prop.city':'도시 / 지역','prop.address':'주소','prop.station':'최근접 역 / 정류장','prop.contact':'연락 방법',
+'prop.checkin':'체크인','prop.checkout':'체크아웃','prop.wifiSsid':'와이파이 이름 (SSID)','prop.wifiPass':'와이파이 비밀번호','prop.entry':'출입 방법 (락박스·도어락)','prop.parking':'주차',
+'prop.access':'오시는 길 (여러 줄 가능)','prop.note':'기타 안내 (쓰레기 배출일, 조용한 시간 등)','prop.lic':'신고·등록번호 (인쇄물에 표시)','prop.evac':'대피 경로 · 소화기 위치','prop.brand':'브랜드 한 줄 (Pro · 인쇄물 하단)',
+'prop.sample':'예시 값 채우기','prop.clear':'숙소 정보 비우기',
+'prop.privacy':'입력값은 브라우저 localStorage에만 저장됩니다. 숙박자 명부의 게스트 개인정보는 앱이 저장하지 않으며, 명부는 빈 양식으로만 인쇄됩니다.',
+'prop.check':'인쇄 전 점검','prop.checkSub':'비어 있는 항목은 인쇄물에서 빈칸으로 나옵니다. 아래는 지금 상태입니다.',
+'prop.tipTitle':'이렇게 쓰면 좋습니다','prop.tip1':'체크인: 15:00 이후','prop.tip2':'출입: 락박스 4자리','prop.tip3':'연락: 예약 메시지',
+'prop.tipBody':'전화번호는 인쇄물에 넣지 않는 것을 권합니다. 예약 플랫폼 메시지나 이메일처럼 기록이 남는 창구를 쓰면 분쟁 때 근거가 됩니다.',
+'rules.title':'하우스룰','rules.sub':'프리셋 15종에는 5개 언어 문구가 들어 있습니다. 켜고 끄고 순서를 바꾸면 인쇄물에 그 순서대로 나옵니다.',
+'rules.addPh':'직접 룰 추가 (모든 언어에서 같은 문장으로 출력)','rules.add':'추가','rules.all':'프리셋 전체 켜기','rules.none':'프리셋 모두 끄기',
+'rules.ownNote':'프리셋 문구를 직접 고치면 그 문장이 모든 출력 언어에 공통으로 쓰입니다(번역 자동 생성 없음). 프리셋으로 되돌리려면 문구를 비우면 됩니다.',
+'rules.preview':'게스트가 읽게 될 문구','rules.previewSub':'선택한 출력 언어로 인쇄물에 들어갈 룰입니다.',
+'rules.empty':'켜진 룰이 없습니다. 아래에서 룰을 켜거나 직접 추가하세요.','rules.free':'Free는 룰 6개까지입니다. 지금 {n}개가 켜져 있어요.',
+'rules.limit':'Free 한도(6개)에 도달했습니다. Pro에서 15개 전체를 쓸 수 있습니다.','rules.reset':'프리셋 문구로 되돌리기',
+'reg.title':'숙박자 명부','reg.sub':'국가를 고르면 그 나라 서식과 법적 근거·보존기간이 명부 상단에 함께 인쇄됩니다. 명부는 빈 양식으로만 생성되며 게스트 정보는 앱에 저장되지 않습니다.',
+'reg.country':'국가 · 근거','reg.rows':'한 페이지 행 수','reg.print':'명부 인쇄 / PDF','reg.csv':'명부 CSV 템플릿',
+'reg.warn':'명부 양식과 보존기간은 국가·지자체·영업 형태에 따라 다릅니다. 인쇄 전 관할 기관의 최신 안내를 확인하세요. 이 도구는 법적 자문이 아닙니다.',
+'reg.colsTitle':'명부에 들어가는 항목','reg.colsSub':'선택한 국가 서식의 열 구성입니다. 칸 폭은 A4 세로에 맞춰 자동 배분됩니다.',
+'reg.keep':'작성한 명부는 잠금 보관하고, 보존기간이 지나면 파기하세요. 여권 사본을 함께 보관할 경우 잠금·암호화 같은 개인정보 보호 조치가 필요합니다.',
+'pr.title':'문서 · 언어 · 테마','pr.lang':'출력 언어','pr.theme':'테마','pr.actual':'실물 크기로 보기','pr.fit':'화면에 맞추기',
+'pr.h1':'브라우저 인쇄에서 "PDF로 저장"','pr.h2':'머리글·바닥글 끄기 권장','pr.h3':'용지는 A4 / A5 자동',
+'pr.msgs':'메시지 템플릿','pr.msgsSub':'예약 플랫폼 메시지로 바로 붙여넣을 수 있는 체크인·와이파이·체크아웃 안내입니다. 숙소 정보가 자동으로 채워집니다.',
+'pr.preview':'미리보기','pr.p1':'인쇄 결과와 같은 비율','pr.p2':'테마 3종','pr.p3':'5개 언어',
+'pr.copy':'복사','pr.down':'TXT','pr.msgCheckin':'체크인 안내','pr.msgWifi':'와이파이 안내','pr.msgCheckout':'체크아웃 리마인더',
+'print.button':'인쇄 / PDF',
+'bk.json':'JSON 백업 (전체)','bk.jsonD':'숙소 정보·룰·출력 설정을 파일 하나로 저장합니다. 같은 파일로 다른 기기에서 그대로 복원할 수 있습니다.',
+'bk.exp':'내보내기','bk.imp':'JSON 복원','bk.impD':'내보낸 JSON 파일을 선택하면 현재 내용을 대체합니다.',
+'bk.csvR':'룰 CSV','bk.csvRD':'지금 켜져 있는 룰을 현재 출력 언어로 CSV 저장합니다. 번역 의뢰·검수용으로 쓰기 좋습니다.',
+'bk.csvReg':'명부 CSV 템플릿','bk.csvRegD':'선택한 국가 서식의 열 제목과 빈 행 20개를 CSV로 내보냅니다. 엑셀로 관리하고 싶을 때 사용하세요.',
+'bk.reset':'초기화','bk.resetD':'이 브라우저에 저장된 StaySheet 데이터만 지웁니다. 다른 사이트 데이터에는 영향이 없습니다.','bk.resetBtn':'저장된 데이터 지우기',
+'bk.data':'데이터 처리','bk.dataD':'모든 값은 이 브라우저의 localStorage에만 있습니다. 서버·쿠키·분석 도구·외부 요청이 없고, 오프라인에서도 그대로 동작합니다.',
+'plan.title':'요금제','plan.sub':'한국어·영어 숙소라면 Free만으로도 안내문을 그대로 인쇄해 쓰실 수 있습니다. 외국어 안내나 숙박자 명부가 필요해지면 Pro를 한 번 구매하시면 되고, 구독은 아닙니다.',
+'plan.free':'Free','plan.freeTag':'₩0 / $0','plan.f1':'숙소 1곳 · 하우스룰 6개','plan.f2':'출력 언어 한국어 · English','plan.f3':'A4 게스트 가이드 · A5 룰 카드 인쇄','plan.f4':'JSON 백업 · 체크인 메시지 1종','plan.f5':'계정도 카드 등록도 없이 바로 쓰실 수 있습니다.','plan.f6':'인쇄물 하단에 StaySheet Free 표기가 들어갑니다.',
+'plan.pro':'Pro','plan.proTag':'런치가 · 1회 결제','plan.vat':'/ $9 · VAT 포함 · 1회',
+'plan.p1':'하우스룰 15개 전체 + 직접 문구 무제한','plan.p2':'출력 언어 5종 + 5개 언어 일괄 인쇄','plan.p3':'A5 체크인 카드 · A4 숙박자 명부(JP·KR·FR·ES·EN)','plan.p4':'메시지 템플릿 · 룰 CSV · 명부 CSV','plan.p5':'인쇄물 하단 브랜드 한 줄',
+'plan.soon':'결제 연결 준비 중 · 사전 예약','plan.cta':'이메일로 Pro 예약','plan.p6':'Free 인쇄물에는 하단에 StaySheet Free 표기가 들어갑니다. Pro는 표기 없이, 5개 언어·숙박자 명부·CSV까지 인쇄합니다.',
+'plan.disc':'본 도구는 안내문·명부 양식을 만들어 주는 편집 도구입니다. 각국 법령의 최신 요건과 관할 지자체 안내는 사용자가 확인해야 하며, 이 도구는 법률·세무 자문이 아닙니다.',
+'foot.disc':'StaySheet는 코어브릿지(COREBRIDGE)가 만든 브라우저 로컬 도구입니다. 숙박 인허가·명부 요건은 국가와 지자체에 따라 다르므로 인쇄 전 관할 기관의 최신 안내를 확인하세요. 이 도구는 법적 자문을 대체하지 않습니다.',
+'foot.slogan':'대표님과 시장을 이어주는 핵심 파트너, 코어브릿지가 끝까지 책임지고 함께하겠습니다.','foot.privacy':'개인정보처리방침','foot.terms':'이용약관',
+'types.guesthouse':'게스트하우스','types.minpaku':'민박','types.apartment':'아파트','types.hanok':'한옥','types.villa':'별장','types.hotel':'소형 호텔',
+'cats.stay':'숙박 태도','cats.home':'집 안 사용','cats.out':'체크아웃·시설','cats.safe':'안전·비상',
+'docs.guide':'A4 게스트 가이드','docs.card':'A5 룰 카드','docs.checkin':'A5 체크인 카드','docs.register':'A4 숙박자 명부','docs.multi':'5개 언어 일괄',
+'themes.linen':'리넨','themes.warm':'웜','themes.mono':'모노',
+'warn.name':'숙소 이름이 비어 있습니다. 인쇄물 제목이 비게 됩니다.','warn.checkin':'체크인·체크아웃 시간이 비어 있습니다.','warn.wifi':'와이파이 정보가 비어 있습니다.',
+'warn.entry':'출입 방법이 비어 있습니다(셀프 체크인이라면 꼭 채우세요).','warn.rules':'켜진 룰이 3개 미만입니다. 게스트 분쟁을 줄이려면 4개 이상 권장합니다.','warn.contact':'연락 방법이 비어 있습니다.','warn.evac':'대피 경로·소화기 위치가 비어 있습니다. 게스트 안내문에 함께 인쇄됩니다.',
+'ok.excellent':'인쇄 준비가 끝났습니다.','toast.saved':'저장했습니다.','toast.sample':'예시 값을 채웠습니다.','toast.copied':'복사했습니다.','toast.reset':'저장된 데이터를 지웠습니다.',
+'toast.exported':'파일을 내보냈습니다.','toast.imported':'백업을 불러왔습니다.','toast.fill':'먼저 숙소 이름과 체크인 시간을 채워 주세요.','toast.lang':'이 언어는 Pro에서 인쇄할 수 있습니다. 런치 기간에는 열려 있습니다.',
+'toast.limit':'Free 한도에 도달했습니다.','toast.msg':'메시지를 만들 숙소 정보가 부족합니다.','toast.badfile':'JSON 파일을 읽을 수 없습니다.',
+'pr.lockedDoc':'이 문서는 Pro에서 인쇄할 수 있습니다. 지금 미리보기는 워터마크가 붙은 상태입니다.','pr.msgLocked':'Pro에서 복사·다운로드할 수 있습니다.','pr.multiNote':'5개 언어 게스트 가이드를 A4 5장으로 한 번에 인쇄합니다.','pr.freeTag':'Free 인쇄물 하단에는 StaySheet Free 표기가 들어갑니다.',
+'plan.buy':'결제하고 Pro 열기','plan.ready':'결제 페이지가 연결되어 있습니다','plan.pending':'결제 연결 준비 중 · 지금은 이메일 예약','plan.active':'Pro 활성화됨',
+'plan.lockedToast':'이 기능은 Pro입니다. 런치가 ₩9,900으로 지금 예약할 수 있습니다.','plan.noKey':'아직 Pro 코드 발급 전입니다. 결제 연결 후 코드가 발급됩니다.','plan.keyAsk':'Pro 코드를 입력하세요','plan.badKey':'코드가 맞지 않습니다.','plan.keyLink':'Pro 코드가 있으신가요?','bk.resetQ':'이 브라우저에 저장된 StaySheet 데이터를 지웁니다. 계속할까요?'
+},
+en:{
+'a11y.skip':'Skip to content','app.offline':'Works offline','app.uiLang':'Interface language',
+'app.hero':'A welcome guide and a <em>guest register</em>, in the language your guest reads.',
+'app.lede':'Write down your property once, and print the sheet your guest needs when you need it — the guide, the rules card, the register. What you type stays in this browser.',
+'app.t1':'No ads or tracking','app.t2':'No sign-up','app.t3':'Works offline','app.t4':'Register details not stored',
+'nav.prop':'Property','nav.rules':'House rules','nav.reg':'Guest register','nav.print':'Print & messages','nav.backup':'Backup',
+'prop.title':'Property details','prop.sub':'Whatever you type here goes straight onto every printed sheet. Values are stored in this browser only and are never sent anywhere.',
+'prop.name':'Property name *','prop.type':'Property type','prop.host':'Host name','prop.city':'City / area','prop.address':'Address','prop.station':'Nearest station / stop','prop.contact':'How to reach you',
+'prop.checkin':'Check-in','prop.checkout':'Check-out','prop.wifiSsid':'Wi-Fi name (SSID)','prop.wifiPass':'Wi-Fi password','prop.entry':'Entry method (lockbox, door code)','prop.parking':'Parking',
+'prop.access':'Getting here (several lines OK)','prop.note':'Other notes (bin day, quiet hours…)','prop.lic':'Licence / registration no. (printed)','prop.evac':'Evacuation route & extinguisher','prop.brand':'Brand line (Pro · print footer)',
+'prop.sample':'Fill with sample data','prop.clear':'Clear property details',
+'prop.privacy':'Values are stored in your browser localStorage only. Guest details on the register are never stored — the register prints as a blank form.',
+'prop.check':'Before you print','prop.checkSub':'Empty fields simply print blank. Here is the current state.',
+'prop.tipTitle':'What works well','prop.tip1':'Check-in: after 15:00','prop.tip2':'Entry: 4-digit lockbox','prop.tip3':'Contact: booking message',
+'prop.tipBody':'We suggest leaving phone numbers off the printed sheet. A booking-platform message or email leaves a record, which helps if there is ever a dispute.',
+'rules.title':'House rules','rules.sub':'Fifteen presets come with text in five languages. Turn them on or off and reorder — the print follows that order.',
+'rules.addPh':'Add your own rule (printed in the same wording for every language)','rules.add':'Add','rules.all':'Turn all presets on','rules.none':'Turn all presets off',
+'rules.ownNote':'If you edit a preset, that wording is used for every output language (no automatic translation). Clear the text to restore the preset.',
+'rules.preview':'What your guest will read','rules.previewSub':'These are the rules as they will print in the selected output language.',
+'rules.empty':'No rules are on. Turn some on below or add your own.','rules.free':'Free allows 6 rules. You have {n} on.',
+'rules.limit':'You have reached the Free limit of 6 rules. Pro unlocks all 15.','rules.reset':'Restore preset text',
+'reg.title':'Guest register','reg.sub':'Pick a country and its form, legal basis and retention note print at the top of the register. The register is generated blank — guest details are never stored.',
+'reg.country':'Country / basis','reg.rows':'Rows per page','reg.print':'Print register / PDF','reg.csv':'Register CSV template',
+'reg.warn':'Forms and retention periods differ by country, city and licence type. Check your authority’s latest guidance before printing. This tool is not legal advice.',
+'reg.colsTitle':'Columns on this register','reg.colsSub':'Column set for the selected country. Widths are balanced for A4 portrait.',
+'reg.keep':'Keep completed registers locked away and destroy them after the retention period. If you keep passport copies, lock or encrypt them.',
+'pr.title':'Document · language · theme','pr.lang':'Output language','pr.theme':'Theme','pr.actual':'Show actual size','pr.fit':'Fit to screen',
+'pr.h1':'Use “Save as PDF” in the print dialog','pr.h2':'Turn headers/footers off','pr.h3':'Paper switches A4 / A5 automatically',
+'pr.msgs':'Message templates','pr.msgsSub':'Check-in, Wi-Fi and check-out messages you can paste straight into your booking platform. Your property details are filled in.',
+'pr.preview':'Preview','pr.p1':'Same scale as the print','pr.p2':'Three themes','pr.p3':'Five languages',
+'pr.copy':'Copy','pr.down':'TXT','pr.msgCheckin':'Check-in message','pr.msgWifi':'Wi-Fi message','pr.msgCheckout':'Check-out reminder',
+'print.button':'Print / PDF',
+'bk.json':'JSON backup (everything)','bk.jsonD':'Saves property details, rules and output settings in one file. Restore it on another device as is.',
+'bk.exp':'Export','bk.imp':'Restore JSON','bk.impD':'Choose an exported JSON file to replace the current content.',
+'bk.csvR':'Rules CSV','bk.csvRD':'Saves the rules that are on, in the current output language. Handy for translation or proofreading.',
+'bk.csvReg':'Register CSV template','bk.csvRegD':'Exports the selected country’s column headers and 20 empty rows, for managing the register in a spreadsheet.',
+'bk.reset':'Reset','bk.resetD':'Clears only the StaySheet data stored in this browser. Nothing else on your device is touched.','bk.resetBtn':'Clear stored data',
+'bk.data':'How data is handled','bk.dataD':'Everything lives in this browser’s localStorage. No server, no cookies, no analytics, no external requests — it also works offline.',
+'plan.title':'Pricing','plan.sub':'For a Korean- or English-speaking property, Free already prints a complete sheet. When you need other languages, the register or CSV, Pro is a one-time purchase — not a subscription.',
+'plan.free':'Free','plan.freeTag':'₩0 / $0','plan.f1':'One property · 6 house rules','plan.f2':'Output languages Korean · English','plan.f3':'A4 guest guide · A5 rules card','plan.f4':'JSON backup · one check-in message','plan.f5':'No account, no card — start whenever you like.','plan.f6':'Free sheets carry a small “StaySheet Free” line in the footer.',
+'plan.pro':'Pro','plan.proTag':'Launch price · one-time','plan.vat':'/ $9 · VAT included · once',
+'plan.p1':'All 15 house rules + unlimited custom ones','plan.p2':'Five output languages + all-language batch print','plan.p3':'A5 check-in card · A4 registers (JP · KR · FR · ES · EN)','plan.p4':'Message templates · rules CSV · register CSV','plan.p5':'Your brand line on the printed footer',
+'plan.soon':'Checkout opens soon · reserve by email','plan.cta':'Reserve Pro by email','plan.p6':'Free sheets carry a small “StaySheet Free” line at the bottom. Pro prints without it, in five languages, with the guest register and CSV.',
+'plan.disc':'This tool composes guest sheets and register forms. You must confirm the current requirements of each jurisdiction — this is not legal or tax advice.',
+'foot.disc':'StaySheet is a browser-local tool by COREBRIDGE. Lodging permits and register requirements differ by country and city, so check your authority’s latest guidance before printing. This tool does not replace legal advice.',
+'foot.slogan':'Your core partner connecting you with the market — COREBRIDGE sees it through with you.','foot.privacy':'Privacy policy','foot.terms':'Terms of use',
+'types.guesthouse':'Guesthouse','types.minpaku':'Private lodging (minpaku)','types.apartment':'Apartment','types.hanok':'Hanok','types.villa':'Villa / cottage','types.hotel':'Small hotel',
+'cats.stay':'Stay etiquette','cats.home':'Using the home','cats.out':'Check-out & facilities','cats.safe':'Safety & emergencies',
+'docs.guide':'A4 guest guide','docs.card':'A5 rules card','docs.checkin':'A5 check-in card','docs.register':'A4 guest register','docs.multi':'Five languages',
+'themes.linen':'Linen','themes.warm':'Warm','themes.mono':'Mono',
+'warn.name':'The property name is empty — the printed title will be blank.','warn.checkin':'Check-in and check-out times are empty.','warn.wifi':'Wi-Fi details are empty.',
+'warn.entry':'Entry method is empty (fill it in for self check-in).','warn.rules':'Fewer than 3 rules are on. Four or more prevents most disputes.','warn.contact':'How to reach you is empty.','warn.evac':'The evacuation route is empty — guests need it on the guide.',
+'ok.excellent':'Ready to print.','toast.saved':'Saved.','toast.sample':'Sample data filled in.','toast.copied':'Copied.','toast.reset':'Stored data cleared.',
+'toast.exported':'File exported.','toast.imported':'Backup restored.','toast.fill':'Add a property name and check-in time first.','toast.lang':'That language is a Pro output. It is open during launch.',
+'toast.limit':'Free limit reached.','toast.msg':'Not enough property details to build the message.','toast.badfile':'That JSON file could not be read.',
+'pr.lockedDoc':'This document prints on Pro. The preview you see carries a watermark.','pr.msgLocked':'Copy and download are available on Pro.','pr.multiNote':'Prints the guest guide in five languages — five A4 pages at once.','pr.freeTag':'Free sheets carry a small “StaySheet Free” line in the footer.',
+'plan.buy':'Pay and unlock Pro','plan.ready':'Checkout is connected','plan.pending':'Checkout opens soon · reserve by email now','plan.active':'Pro is active',
+'plan.lockedToast':'This is a Pro feature. You can reserve it now at the launch price of $9.','plan.noKey':'No Pro codes have been issued yet — they come with checkout.','plan.keyAsk':'Enter your Pro code','plan.badKey':'That code does not match.','plan.keyLink':'Already have a Pro code?','bk.resetQ':'This clears the StaySheet data stored in this browser. Continue?'
+},
+ja:{
+'a11y.skip':'本文へスキップ','app.offline':'オフライン動作','app.uiLang':'画面の言語',
+'app.hero':'お客様にお渡しする案内と<em>宿泊者名簿</em>を、必要な言語で。',
+'app.lede':'宿の情報を一度整理しておけば、必要なときに必要な書類を印刷できます。入力した内容はこのブラウザの外には出ません。',
+'app.t1':'広告・追跡なし','app.t2':'登録不要','app.t3':'オフラインでも動作','app.t4':'名簿の内容は保存しません',
+'nav.prop':'宿の情報','nav.rules':'ハウスルール','nav.reg':'宿泊者名簿','nav.print':'印刷・メッセージ','nav.backup':'バックアップ',
+'prop.title':'宿の情報','prop.sub':'ここに入力した内容がすべての印刷物に入ります。値はこのブラウザにのみ保存され、どこにも送信されません。',
+'prop.name':'宿名 *','prop.type':'宿の種類','prop.host':'ホスト名','prop.city':'都市・地域','prop.address':'住所','prop.station':'最寄り駅・バス停','prop.contact':'連絡方法',
+'prop.checkin':'チェックイン','prop.checkout':'チェックアウト','prop.wifiSsid':'Wi-Fi名（SSID）','prop.wifiPass':'Wi-Fiパスワード','prop.entry':'入室方法（キーボックス・暗証番号）','prop.parking':'駐車場',
+'prop.access':'アクセス（複数行可）','prop.note':'その他の案内（ゴミの日・静音時間など）','prop.lic':'届出番号・許可番号（印刷に表示）','prop.evac':'避難経路・消火器の位置','prop.brand':'ブランド1行（Pro・印刷物の下部）',
+'prop.sample':'サンプルを入れる','prop.clear':'宿の情報を消す',
+'prop.privacy':'入力値はブラウザのlocalStorageにのみ保存されます。宿泊者名簿の個人情報は保存せず、名簿は空欄の様式として印刷されます。',
+'prop.check':'印刷前チェック','prop.checkSub':'空欄の項目は印刷物でも空欄になります。現在の状態です。',
+'prop.tipTitle':'こう使うと便利です','prop.tip1':'チェックイン：15:00以降','prop.tip2':'入室：4桁のキーボックス','prop.tip3':'連絡：予約メッセージ',
+'prop.tipBody':'電話番号は印刷物に載せないことをおすすめします。予約サイトのメッセージやメールなら記録が残り、トラブル時の根拠になります。',
+'rules.title':'ハウスルール','rules.sub':'15種のプリセットには5言語の文面が入っています。オン・オフと並び順がそのまま印刷に反映されます。',
+'rules.addPh':'独自ルールを追加（全言語で同じ文面を印刷）','rules.add':'追加','rules.all':'プリセットを全てオン','rules.none':'プリセットを全てオフ',
+'rules.ownNote':'プリセットの文面を書き換えると、その文が全言語共通で使われます（自動翻訳はしません）。空欄に戻すとプリセットに戻ります。',
+'rules.preview':'宿泊者が読む文面','rules.previewSub':'選択中の出力言語で印刷されるルールです。',
+'rules.empty':'オンになっているルールがありません。下からオンにするか追加してください。','rules.free':'Freeは6件までです。現在{n}件オンです。',
+'rules.limit':'Freeの上限（6件）に達しました。Proで15件すべて使えます。','rules.reset':'プリセット文面に戻す',
+'reg.title':'宿泊者名簿','reg.sub':'国を選ぶと、その国の様式と法的根拠・保存期間が名簿の上部に印刷されます。名簿は空欄様式のみ生成し、宿泊者の情報は保存しません。',
+'reg.country':'国・根拠','reg.rows':'1ページの行数','reg.print':'名簿を印刷 / PDF','reg.csv':'名簿CSVテンプレート',
+'reg.warn':'様式と保存期間は国・自治体・業態により異なります。印刷前に所管窓口の最新案内をご確認ください。本ツールは法的助言ではありません。',
+'reg.colsTitle':'名簿の記載項目','reg.colsSub':'選択した国の列構成です。列幅はA4縦に合わせて自動配分されます。',
+'reg.keep':'記入済みの名簿は施錠保管し、保存期間経過後に破棄してください。旅券の写しを保管する場合は施錠・暗号化などの保護措置が必要です。',
+'pr.title':'書類・言語・テーマ','pr.lang':'出力言語','pr.theme':'テーマ','pr.actual':'実寸で表示','pr.fit':'画面に合わせる',
+'pr.h1':'印刷画面で「PDFに保存」','pr.h2':'ヘッダー・フッターはオフ推奨','pr.h3':'用紙はA4 / A5を自動選択',
+'pr.msgs':'メッセージ雛形','pr.msgsSub':'予約サイトのメッセージにそのまま貼れるチェックイン・Wi-Fi・チェックアウト案内です。宿の情報が自動で入ります。',
+'pr.preview':'プレビュー','pr.p1':'印刷と同じ比率','pr.p2':'テーマ3種','pr.p3':'5言語',
+'pr.copy':'コピー','pr.down':'TXT','pr.msgCheckin':'チェックイン案内','pr.msgWifi':'Wi-Fi案内','pr.msgCheckout':'チェックアウト案内',
+'print.button':'印刷 / PDF',
+'bk.json':'JSONバックアップ（全体）','bk.jsonD':'宿の情報・ルール・出力設定を1ファイルに保存します。同じファイルで他の端末にも復元できます。',
+'bk.exp':'書き出す','bk.imp':'JSON復元','bk.impD':'書き出したJSONを選ぶと現在の内容を置き換えます。',
+'bk.csvR':'ルールCSV','bk.csvRD':'オンのルールを現在の出力言語でCSV保存します。翻訳依頼や校正に便利です。',
+'bk.csvReg':'名簿CSVテンプレート','bk.csvRegD':'選択した国の列見出しと空行20行をCSVで書き出します。表計算ソフトで管理したいときに。',
+'bk.reset':'初期化','bk.resetD':'このブラウザに保存されたStaySheetのデータだけを消します。他のサイトには影響しません。','bk.resetBtn':'保存データを消す',
+'bk.data':'データの扱い','bk.dataD':'すべてこのブラウザのlocalStorageにあります。サーバー・Cookie・解析ツール・外部通信はなく、オフラインでも動作します。',
+'plan.title':'料金','plan.sub':'韓国語・英語の宿ならFreeだけでも案内は印刷できます。他の言語や宿泊者名簿が必要になったときにProを1回だけご購入いただけます。サブスクリプションではありません。',
+'plan.free':'Free','plan.freeTag':'₩0 / $0','plan.f1':'宿1件・ハウスルール6件','plan.f2':'出力言語：韓国語・English','plan.f3':'A4館内案内・A5ルールカード','plan.f4':'JSONバックアップ・チェックイン雛形1種','plan.f5':'アカウントもカード登録もなく、すぐにお使いいただけます。','plan.f6':'印刷物下部に「StaySheet Free」の表示が入ります。',
+'plan.pro':'Pro','plan.proTag':'ローンチ価格・1回払い','plan.vat':'/ $9・税込・1回',
+'plan.p1':'ハウスルール15件すべて＋独自文面無制限','plan.p2':'出力言語5種＋5言語一括印刷','plan.p3':'A5チェックインカード・A4宿泊者名簿（JP・KR・FR・ES・EN）','plan.p4':'メッセージ雛形・ルールCSV・名簿CSV','plan.p5':'印刷物下部のブランド1行',
+'plan.soon':'決済準備中・メールで予約','plan.cta':'メールでProを予約','plan.p6':'Freeの印刷物下部には「StaySheet Free」の表示が入ります。Proは表示なしで、5言語・宿泊者名簿・CSVまで印刷できます。',
+'plan.disc':'本ツールは案内文と名簿様式を作る編集ツールです。各国法令の最新要件と所管自治体の案内は利用者が確認してください。法的・税務的助言ではありません。',
+'foot.disc':'StaySheetはCOREBRIDGEが作ったブラウザ内ツールです。宿泊許可や名簿要件は国・自治体により異なるため、印刷前に所管窓口の最新案内をご確認ください。本ツールは法的助言に代わるものではありません。',
+'foot.slogan':'お客様と市場をつなぐ中核パートナーとして、COREBRIDGEが最後まで責任をもって伴走します。','foot.privacy':'プライバシーポリシー','foot.terms':'利用規約',
+'types.guesthouse':'ゲストハウス','types.minpaku':'民泊','types.apartment':'アパート','types.hanok':'韓屋（ハノク）','types.villa':'別荘','types.hotel':'小規模ホテル',
+'cats.stay':'滞在マナー','cats.home':'館内の使い方','cats.out':'チェックアウト・設備','cats.safe':'安全・緊急時',
+'docs.guide':'A4館内案内','docs.card':'A5ルールカード','docs.checkin':'A5チェックインカード','docs.register':'A4宿泊者名簿','docs.multi':'5言語一括',
+'themes.linen':'リネン','themes.warm':'ウォーム','themes.mono':'モノ',
+'warn.name':'宿名が空です。印刷物のタイトルが空欄になります。','warn.checkin':'チェックイン・アウト時刻が空です。','warn.wifi':'Wi-Fi情報が空です。',
+'warn.entry':'入室方法が空です（セルフチェックインなら必ず入力）。','warn.rules':'オンのルールが3件未満です。4件以上を推奨します。','warn.contact':'連絡方法が空です。','warn.evac':'避難経路・消火器の位置が空です。館内案内に印刷されます。',
+'ok.excellent':'印刷の準備ができました。','toast.saved':'保存しました。','toast.sample':'サンプルを入れました。','toast.copied':'コピーしました。','toast.reset':'保存データを消しました。',
+'toast.exported':'ファイルを書き出しました。','toast.imported':'バックアップを読み込みました。','toast.fill':'宿名とチェックイン時刻を先に入力してください。','toast.lang':'この言語はProの出力です。ローンチ期間中は利用できます。',
+'toast.limit':'Freeの上限に達しました。','toast.msg':'メッセージを作るための宿の情報が足りません。','toast.badfile':'JSONファイルを読み込めませんでした。',
+'pr.lockedDoc':'この書類の印刷はProです。現在のプレビューには透かしが入ります。','pr.msgLocked':'コピー・ダウンロードはProでご利用いただけます。','pr.multiNote':'5言語の館内案内をA4・5枚で一度に印刷します。','pr.freeTag':'Freeの印刷物下部には「StaySheet Free」の表示が入ります。',
+'plan.buy':'決済してProを有効化','plan.ready':'決済ページが接続されています','plan.pending':'決済準備中・現在はメール予約','plan.active':'Pro 有効',
+'plan.lockedToast':'この機能はProです。ローンチ価格 ¥相当 $9 で予約できます。','plan.noKey':'Proコードはまだ発行されていません。決済接続後に発行されます。','plan.keyAsk':'Proコードを入力','plan.badKey':'コードが一致しません。','plan.keyLink':'Proコードをお持ちですか？','bk.resetQ':'このブラウザに保存されたStaySheetのデータを消します。続けますか？'
+},
+zh:{
+'a11y.skip':'跳到正文','app.offline':'离线可用','app.uiLang':'界面语言',
+'app.hero':'给客人的指南和<em>住宿登记表</em>，用客人看得懂的语言。',
+'app.lede':'把房源信息整理一次，需要时就能打印客人要看的那一份。填写的内容不会离开这台设备的浏览器。',
+'app.t1':'无广告、无追踪','app.t2':'无需注册','app.t3':'离线可用','app.t4':'登记表内容不保存',
+'nav.prop':'房源','nav.rules':'入住须知','nav.reg':'住宿登记表','nav.print':'打印与消息','nav.backup':'备份',
+'prop.title':'房源信息','prop.sub':'这里填写的内容会原样进入所有打印件。数据只保存在本浏览器，不会发送到任何地方。',
+'prop.name':'房源名称 *','prop.type':'房源类型','prop.host':'房东姓名','prop.city':'城市 / 地区','prop.address':'地址','prop.station':'最近车站 / 公交站','prop.contact':'联系方式',
+'prop.checkin':'入住时间','prop.checkout':'退房时间','prop.wifiSsid':'Wi-Fi 名称（SSID）','prop.wifiPass':'Wi-Fi 密码','prop.entry':'进入方式（密码盒、门锁密码）','prop.parking':'停车',
+'prop.access':'交通指引（可多行）','prop.note':'其他说明（收垃圾日、安静时间等）','prop.lic':'备案/登记编号（打印显示）','prop.evac':'疏散路线与灭火器位置','prop.brand':'品牌一行（Pro · 打印件页脚）',
+'prop.sample':'填入示例','prop.clear':'清空房源信息',
+'prop.privacy':'输入值仅保存在本浏览器的 localStorage。登记表中的住客个人信息不会被保存，登记表以空白表格打印。',
+'prop.check':'打印前检查','prop.checkSub':'空着的项目会以空白出现在打印件上。以下为当前状态。',
+'prop.tipTitle':'建议这样填写','prop.tip1':'入住：15:00 以后','prop.tip2':'进入：4 位密码盒','prop.tip3':'联系：平台消息',
+'prop.tipBody':'建议不要把电话号码印在纸上。使用平台消息或邮件会留下记录，出现纠纷时更有依据。',
+'rules.title':'入住须知','rules.sub':'15 种预设有五种语言文案。开启、关闭并调整顺序，打印就按该顺序输出。',
+'rules.addPh':'添加自定义条目（所有语言使用同一句）','rules.add':'添加','rules.all':'全部开启','rules.none':'全部关闭',
+'rules.ownNote':'修改预设文案后，该句会在所有输出语言中使用（不会自动翻译）。清空文字即可恢复预设。',
+'rules.preview':'住客看到的文字','rules.previewSub':'按所选输出语言打印的条目。',
+'rules.empty':'当前没有开启的条目。请在下方开启或添加。','rules.free':'Free 最多 6 条，当前已开启 {n} 条。',
+'rules.limit':'已达 Free 上限（6 条）。Pro 可使用全部 15 条。','rules.reset':'恢复预设文字',
+'reg.title':'住宿登记表','reg.sub':'选择国家后，该国表格、法律依据与保存期限会一并印在登记表上方。登记表只生成空白表格，不保存住客信息。',
+'reg.country':'国家 / 依据','reg.rows':'每页行数','reg.print':'打印登记表 / PDF','reg.csv':'登记表 CSV 模板',
+'reg.warn':'表格样式与保存期限因国家、地区与经营形态而异。打印前请向主管部门确认最新要求。本工具不构成法律意见。',
+'reg.colsTitle':'登记表栏目','reg.colsSub':'所选国家的栏目设置，列宽按 A4 纵向自动分配。',
+'reg.keep':'已填写的登记表请上锁保管，超过保存期限后销毁。如需保存护照复印件，应采取上锁或加密等保护措施。',
+'pr.title':'文件 · 语言 · 主题','pr.lang':'输出语言','pr.theme':'主题','pr.actual':'按实际尺寸查看','pr.fit':'适应屏幕',
+'pr.h1':'在打印对话框选择“另存为 PDF”','pr.h2':'建议关闭页眉页脚','pr.h3':'纸张自动切换 A4 / A5',
+'pr.msgs':'消息模板','pr.msgsSub':'可直接粘贴到平台消息的入住、Wi-Fi、退房说明，房源信息会自动填入。',
+'pr.preview':'预览','pr.p1':'与打印比例一致','pr.p2':'三种主题','pr.p3':'五种语言',
+'pr.copy':'复制','pr.down':'TXT','pr.msgCheckin':'入住说明','pr.msgWifi':'Wi-Fi 说明','pr.msgCheckout':'退房提醒',
+'print.button':'打印 / PDF',
+'bk.json':'JSON 备份（全部）','bk.jsonD':'将房源信息、须知与输出设置保存为一个文件，可在其他设备原样恢复。',
+'bk.exp':'导出','bk.imp':'恢复 JSON','bk.impD':'选择导出的 JSON 文件将替换当前内容。',
+'bk.csvR':'须知 CSV','bk.csvRD':'以当前输出语言导出已开启的条目，便于委托翻译或校对。',
+'bk.csvReg':'登记表 CSV 模板','bk.csvRegD':'导出所选国家的栏目名与 20 个空行，便于用表格软件管理。',
+'bk.reset':'重置','bk.resetD':'仅清除本浏览器中的 StaySheet 数据，不影响其他网站。','bk.resetBtn':'清除保存的数据',
+'bk.data':'数据处理','bk.dataD':'所有数据都在本浏览器的 localStorage 中。没有服务器、Cookie、统计工具或外部请求，离线也可使用。',
+'plan.title':'价格','plan.sub':'韩语、英语房源用 Free 就能打印完整指南；需要其他语言或住宿登记表时，Pro 一次付费即可，不是订阅。',
+'plan.free':'Free','plan.freeTag':'₩0 / $0','plan.f1':'1 个房源 · 6 条须知','plan.f2':'输出语言：韩语 · English','plan.f3':'A4 住客指南 · A5 须知卡','plan.f4':'JSON 备份 · 入住消息 1 种','plan.f5':'无需账号，也无需绑定银行卡，即可使用。','plan.f6':'打印件页脚会带 “StaySheet Free” 字样。',
+'plan.pro':'Pro','plan.proTag':'上线价 · 一次付费','plan.vat':'/ $9 · 含税 · 一次',
+'plan.p1':'全部 15 条须知 + 自定义不限','plan.p2':'五种输出语言 + 五语言批量打印','plan.p3':'A5 入住卡 · A4 登记表（JP · KR · FR · ES · EN）','plan.p4':'消息模板 · 须知 CSV · 登记表 CSV','plan.p5':'打印件页脚品牌一行',
+'plan.soon':'支付接入准备中 · 邮件预约','plan.cta':'邮件预约 Pro','plan.p6':'Free 打印件页脚会带 “StaySheet Free” 字样。Pro 不带字样，支持五种语言、登记表与 CSV。',
+'plan.disc':'本工具用于编排指南与登记表样式。各国法规的最新要求与主管部门说明需由使用者确认，本工具不构成法律或税务意见。',
+'foot.disc':'StaySheet 是 COREBRIDGE 制作的浏览器本地工具。住宿许可与登记要求因国家与地区而异，打印前请确认主管部门的最新说明。本工具不能替代法律意见。',
+'foot.slogan':'连接您与市场的核心伙伴，COREBRIDGE 与您一同负责到底。','foot.privacy':'隐私政策','foot.terms':'使用条款',
+'types.guesthouse':'民宿旅舍','types.minpaku':'民泊','types.apartment':'公寓','types.hanok':'韩屋','types.villa':'别墅 / 度假屋','types.hotel':'小型酒店',
+'cats.stay':'住宿礼仪','cats.home':'屋内使用','cats.out':'退房与设施','cats.safe':'安全与紧急',
+'docs.guide':'A4 住客指南','docs.card':'A5 须知卡','docs.checkin':'A5 入住卡','docs.register':'A4 登记表','docs.multi':'五语言批量',
+'themes.linen':'亚麻','themes.warm':'暖调','themes.mono':'单色',
+'warn.name':'房源名称为空，打印件标题会是空白。','warn.checkin':'入住与退房时间为空。','warn.wifi':'Wi-Fi 信息为空。',
+'warn.entry':'进入方式为空（自助入住务必填写）。','warn.rules':'开启的条目不足 3 条，建议 4 条以上。','warn.contact':'联系方式为空。','warn.evac':'疏散路线与灭火器位置为空，会印在住客指南上。',
+'ok.excellent':'可以打印了。','toast.saved':'已保存。','toast.sample':'已填入示例。','toast.copied':'已复制。','toast.reset':'已清除保存的数据。',
+'toast.exported':'文件已导出。','toast.imported':'备份已恢复。','toast.fill':'请先填写房源名称与入住时间。','toast.lang':'该语言是 Pro 输出，上线期间可直接使用。',
+'toast.limit':'已达 Free 上限。','toast.msg':'房源信息不足，无法生成消息。','toast.badfile':'无法读取该 JSON 文件。',
+'pr.lockedDoc':'该文件需 Pro 才能打印，当前预览带有水印。','pr.msgLocked':'复制与下载需 Pro。','pr.multiNote':'一次打印五种语言的住客指南，共 5 页 A4。','pr.freeTag':'Free 打印件页脚会带 “StaySheet Free” 字样。',
+'plan.buy':'付款并开通 Pro','plan.ready':'支付页面已连接','plan.pending':'支付接入准备中 · 现在可邮件预约','plan.active':'Pro 已启用',
+'plan.lockedToast':'该功能属于 Pro，现在可按上线价 $9 预约。','plan.noKey':'Pro 代码尚未发放，接入支付后发放。','plan.keyAsk':'请输入 Pro 代码','plan.badKey':'代码不正确。','plan.keyLink':'已有 Pro 代码？','bk.resetQ':'将清除本浏览器中的 StaySheet 数据，继续吗？'
+},
+fr:{
+'a11y.skip':'Aller au contenu','app.offline':'Fonctionne hors ligne','app.uiLang':'Langue de l’interface',
+'app.hero':'Un livret d’accueil et un <em>registre des voyageurs</em>, dans la langue de votre hôte.',
+'app.lede':'Renseignez votre logement une fois, puis imprimez la feuille dont votre voyageur a besoin, quand vous en avez besoin. Ce que vous saisissez reste dans ce navigateur.',
+'app.t1':'Sans publicité ni suivi','app.t2':'Sans inscription','app.t3':'Fonctionne hors ligne','app.t4':'Registre non conservé',
+'nav.prop':'Logement','nav.rules':'Règles de la maison','nav.reg':'Registre des voyageurs','nav.print':'Impression & messages','nav.backup':'Sauvegarde',
+'prop.title':'Informations du logement','prop.sub':'Ce que vous saisissez ici apparaît tel quel sur toutes les impressions. Les valeurs restent dans ce navigateur et ne sont jamais transmises.',
+'prop.name':'Nom du logement *','prop.type':'Type de logement','prop.host':'Nom de l’hôte','prop.city':'Ville / secteur','prop.address':'Adresse','prop.station':'Station ou arrêt le plus proche','prop.contact':'Comment vous joindre',
+'prop.checkin':'Arrivée','prop.checkout':'Départ','prop.wifiSsid':'Nom du Wi-Fi (SSID)','prop.wifiPass':'Mot de passe Wi-Fi','prop.entry':'Accès (boîte à clés, code)','prop.parking':'Stationnement',
+'prop.access':'Accès (plusieurs lignes possibles)','prop.note':'Autres informations (jour des poubelles, heures calmes…)','prop.lic':'N° d’enregistrement (imprimé)','prop.evac':'Chemin d’évacuation et extincteur','prop.brand':'Ligne de marque (Pro · pied de page imprimé)',
+'prop.sample':'Remplir un exemple','prop.clear':'Effacer les informations',
+'prop.privacy':'Les valeurs sont stockées uniquement dans le localStorage de ce navigateur. Les données des voyageurs ne sont jamais enregistrées : le registre s’imprime vierge.',
+'prop.check':'Avant d’imprimer','prop.checkSub':'Un champ vide s’imprime vide. Voici l’état actuel.',
+'prop.tipTitle':'Ce qui fonctionne bien','prop.tip1':'Arrivée : après 15h00','prop.tip2':'Accès : boîte à clés 4 chiffres','prop.tip3':'Contact : message de la plateforme',
+'prop.tipBody':'Nous conseillons de ne pas imprimer de numéro de téléphone. Un message de plateforme ou un e-mail laisse une trace, utile en cas de litige.',
+'rules.title':'Règles de la maison','rules.sub':'Quinze modèles disposent d’un texte en cinq langues. Activez, désactivez et réordonnez : l’impression suit cet ordre.',
+'rules.addPh':'Ajouter une règle (même texte pour toutes les langues)','rules.add':'Ajouter','rules.all':'Tout activer','rules.none':'Tout désactiver',
+'rules.ownNote':'Si vous modifiez un modèle, ce texte est utilisé pour toutes les langues (pas de traduction automatique). Videz le champ pour revenir au modèle.',
+'rules.preview':'Ce que lira votre voyageur','rules.previewSub':'Les règles telles qu’elles seront imprimées dans la langue choisie.',
+'rules.empty':'Aucune règle active. Activez-en ci-dessous ou ajoutez la vôtre.','rules.free':'Free permet 6 règles. Vous en avez {n} active(s).',
+'rules.limit':'Limite Free de 6 règles atteinte. Pro débloque les 15.','rules.reset':'Rétablir le texte du modèle',
+'reg.title':'Registre des voyageurs','reg.sub':'Choisissez un pays : le formulaire, la base légale et la durée de conservation s’impriment en tête du registre. Le registre est généré vierge — aucune donnée de voyageur n’est stockée.',
+'reg.country':'Pays / base légale','reg.rows':'Lignes par page','reg.print':'Imprimer le registre / PDF','reg.csv':'Modèle CSV du registre',
+'reg.warn':'Les formulaires et durées de conservation varient selon le pays, la commune et le type d’activité. Vérifiez les consignes à jour de votre autorité avant impression. Cet outil n’est pas un conseil juridique.',
+'reg.colsTitle':'Colonnes du registre','reg.colsSub':'Colonnes du pays choisi, largeurs équilibrées pour un A4 portrait.',
+'reg.keep':'Conservez les registres remplis sous clé et détruisez-les après la durée légale. Si vous gardez des copies de passeport, verrouillez ou chiffrez-les.',
+'pr.title':'Document · langue · thème','pr.lang':'Langue d’impression','pr.theme':'Thème','pr.actual':'Afficher en taille réelle','pr.fit':'Ajuster à l’écran',
+'pr.h1':'Choisissez « Enregistrer au format PDF »','pr.h2':'Désactivez en-têtes et pieds de page','pr.h3':'Format A4 / A5 automatique',
+'pr.msgs':'Modèles de messages','pr.msgsSub':'Messages d’arrivée, Wi-Fi et départ à coller dans votre plateforme. Les informations du logement sont insérées.',
+'pr.preview':'Aperçu','pr.p1':'Même échelle que l’impression','pr.p2':'Trois thèmes','pr.p3':'Cinq langues',
+'pr.copy':'Copier','pr.down':'TXT','pr.msgCheckin':'Message d’arrivée','pr.msgWifi':'Message Wi-Fi','pr.msgCheckout':'Rappel de départ',
+'print.button':'Imprimer / PDF',
+'bk.json':'Sauvegarde JSON (tout)','bk.jsonD':'Enregistre logement, règles et réglages dans un seul fichier, restaurable tel quel sur un autre appareil.',
+'bk.exp':'Exporter','bk.imp':'Restaurer le JSON','bk.impD':'Choisissez un fichier JSON exporté pour remplacer le contenu actuel.',
+'bk.csvR':'CSV des règles','bk.csvRD':'Enregistre les règles actives dans la langue d’impression courante. Pratique pour une traduction ou une relecture.',
+'bk.csvReg':'Modèle CSV du registre','bk.csvRegD':'Exporte les en-têtes du pays choisi et 20 lignes vides, pour gérer le registre dans un tableur.',
+'bk.reset':'Réinitialiser','bk.resetD':'Efface uniquement les données StaySheet de ce navigateur. Rien d’autre n’est touché.','bk.resetBtn':'Effacer les données',
+'bk.data':'Traitement des données','bk.dataD':'Tout réside dans le localStorage de ce navigateur. Ni serveur, ni cookies, ni mesure d’audience, ni requête externe — fonctionne aussi hors ligne.',
+'plan.title':'Tarifs','plan.sub':'Pour un logement francophone ou anglophone, Free imprime déjà une fiche complète. Quand d’autres langues, le registre ou les CSV deviennent utiles, Pro s’achète une seule fois — sans abonnement.',
+'plan.free':'Free','plan.freeTag':'₩0 / $0','plan.f1':'1 logement · 6 règles','plan.f2':'Langues d’impression : coréen · English','plan.f3':'Livret A4 · fiche de règles A5','plan.f4':'Sauvegarde JSON · un message d’arrivée','plan.f5':'Sans compte ni carte bancaire — utilisable tout de suite.','plan.f6':'Les fiches Free portent la mention « StaySheet Free » en pied de page.',
+'plan.pro':'Pro','plan.proTag':'Prix de lancement · paiement unique','plan.vat':'/ 9 $ · TVA incluse · une fois',
+'plan.p1':'Les 15 règles + les vôtres sans limite','plan.p2':'Cinq langues d’impression + impression groupée des cinq','plan.p3':'Carte d’arrivée A5 · registres A4 (JP · KR · FR · ES · EN)','plan.p4':'Modèles de messages · CSV des règles · CSV du registre','plan.p5':'Votre ligne de marque en pied de page',
+'plan.soon':'Paiement bientôt disponible · réservation par e-mail','plan.cta':'Réserver Pro par e-mail','plan.p6':'Les fiches Free portent une mention « StaySheet Free » en bas. Pro imprime sans mention, en cinq langues, avec le registre et les CSV.',
+'plan.disc':'Cet outil compose des fiches d’accueil et des registres. Vous devez vérifier les exigences en vigueur de chaque juridiction — ce n’est pas un conseil juridique ou fiscal.',
+'foot.disc':'StaySheet est un outil local de navigateur réalisé par COREBRIDGE. Les autorisations de location et les exigences de registre varient selon le pays et la commune : vérifiez les consignes à jour avant impression. Cet outil ne remplace pas un conseil juridique.',
+'foot.slogan':'Le partenaire central qui vous relie au marché — COREBRIDGE vous accompagne jusqu’au bout.','foot.privacy':'Confidentialité','foot.terms':'Conditions',
+'types.guesthouse':'Maison d’hôtes','types.minpaku':'Minpaku (logement privé)','types.apartment':'Appartement','types.hanok':'Hanok','types.villa':'Villa / gîte','types.hotel':'Petit hôtel',
+'cats.stay':'Savoir-vivre','cats.home':'Usage du logement','cats.out':'Départ et équipements','cats.safe':'Sécurité et urgences',
+'docs.guide':'Livret A4','docs.card':'Fiche de règles A5','docs.checkin':'Carte d’arrivée A5','docs.register':'Registre A4','docs.multi':'Cinq langues',
+'themes.linen':'Lin','themes.warm':'Chaleureux','themes.mono':'Mono',
+'warn.name':'Le nom du logement est vide : le titre imprimé sera vide.','warn.checkin':'Les heures d’arrivée et de départ sont vides.','warn.wifi':'Les informations Wi-Fi sont vides.',
+'warn.entry':'L’accès est vide (indispensable en arrivée autonome).','warn.rules':'Moins de 3 règles actives. Quatre ou plus évitent la plupart des litiges.','warn.contact':'Le mode de contact est vide.','warn.evac':'Le chemin d’évacuation est vide — il figure sur le livret.',
+'ok.excellent':'Prêt à imprimer.','toast.saved':'Enregistré.','toast.sample':'Exemple inséré.','toast.copied':'Copié.','toast.reset':'Données effacées.',
+'toast.exported':'Fichier exporté.','toast.imported':'Sauvegarde restaurée.','toast.fill':'Indiquez d’abord le nom du logement et l’heure d’arrivée.','toast.lang':'Cette langue est une sortie Pro, ouverte pendant le lancement.',
+'toast.limit':'Limite Free atteinte.','toast.msg':'Informations insuffisantes pour rédiger le message.','toast.badfile':'Ce fichier JSON est illisible.',
+'pr.lockedDoc':'Ce document s’imprime avec Pro. L’aperçu affiché porte un filigrane.','pr.msgLocked':'Copie et téléchargement réservés à Pro.','pr.multiNote':'Imprime le livret d’accueil en cinq langues — cinq pages A4 d’un coup.','pr.freeTag':'Les fiches Free portent la mention « StaySheet Free » en pied de page.',
+'plan.buy':'Payer et activer Pro','plan.ready':'Le paiement est connecté','plan.pending':'Paiement bientôt disponible · réservez par e-mail','plan.active':'Pro actif',
+'plan.lockedToast':'Fonction Pro. Réservez-la au prix de lancement (9 $).','plan.noKey':'Les codes Pro ne sont pas encore émis — ils arrivent avec le paiement.','plan.keyAsk':'Saisissez votre code Pro','plan.badKey':'Ce code ne correspond pas.','plan.keyLink':'Vous avez déjà un code Pro ?','bk.resetQ':'Cela efface les données StaySheet de ce navigateur. Continuer ?'
+}
+};
+var L={
+ko:{welcome:'환영합니다',guideT:'숙소 안내',rulesT:'하우스룰',ci:'체크인',co:'체크아웃',wifi:'와이파이',entry:'출입',station:'가까운 역',parking:'주차',address:'주소',host:'호스트',contact:'연락',access:'오시는 길',note:'안내',regT:'숙박자 명부',regIntro:'아래 칸에 기재해 주시고, 신분증(여권)을 제시해 주세요.',foot:'기준일 {date} · 참고용 안내문입니다. 숙소의 현지 규정과 관할 기관 안내가 우선합니다.',cardSub:'함께 지켜 주시면 모두가 편안합니다.',thanks:'이용해 주셔서 감사합니다.',page:'행',rows:'{n}행',emg:'비상 연락',keep:'작성한 명부는 잠금 보관하고 보존기간 경과 후 파기하세요.',chk:'체크아웃 체크리스트',chk1:'설거지',chk2:'쓰레기 분리배출',chk3:'창문 닫기',chk4:'열쇠 반납',lic:'신고·등록',evac:'대피 경로'},
+en:{welcome:'Welcome',guideT:'Guest guide',rulesT:'House rules',ci:'Check-in',co:'Check-out',wifi:'Wi-Fi',entry:'Entry',station:'Nearest station',parking:'Parking',address:'Address',host:'Host',contact:'Contact',access:'Getting here',note:'Notes',regT:'Guest register',regIntro:'Please fill in the rows below and show your passport or ID.',foot:'Prepared {date} · For reference only. Local rules and your authority’s guidance take precedence.',cardSub:'Thank you for keeping these — it makes the stay comfortable for everyone.',thanks:'Thank you for staying with us.',page:'rows',rows:'{n} rows',emg:'Emergency',keep:'Keep completed registers under lock and destroy them after the retention period.',chk:'Before you leave',chk1:'Dishes washed',chk2:'Rubbish sorted',chk3:'Windows closed',chk4:'Key returned',lic:'Registration',evac:'Evacuation'},
+ja:{welcome:'ようこそ',guideT:'ご宿泊のご案内',rulesT:'ハウスルール',ci:'チェックイン',co:'チェックアウト',wifi:'Wi-Fi',entry:'入室',station:'最寄り駅',parking:'駐車場',address:'住所',host:'ホスト',contact:'連絡',access:'アクセス',note:'ご案内',regT:'宿泊者名簿',regIntro:'下欄にご記入のうえ、旅券等の身分証明書をご提示ください。',foot:'{date} 作成・参考用のご案内です。現地の規定および所管窓口の案内が優先されます。',cardSub:'ご協力ありがとうございます。皆さまが快適にお過ごしいただけます。',thanks:'ご利用ありがとうございました。',page:'行',rows:'{n}行',emg:'緊急連絡',keep:'記入済みの名簿は施錠保管し、保存期間経過後に破棄してください。',chk:'ご出発前のチェック',chk1:'洗い物',chk2:'ゴミの分別',chk3:'窓の施錠',chk4:'鍵の返却',lic:'届出番号',evac:'避難経路'},
+zh:{welcome:'欢迎光临',guideT:'住客指南',rulesT:'入住须知',ci:'入住',co:'退房',wifi:'Wi-Fi',entry:'进入',station:'最近车站',parking:'停车',address:'地址',host:'房东',contact:'联系',access:'交通指引',note:'说明',regT:'住宿登记表',regIntro:'请填写下方栏目，并出示护照等身份证件。',foot:'{date} 制作 · 仅供参考。当地规定与主管部门说明优先。',cardSub:'感谢配合，让每位住客都住得舒适。',thanks:'感谢您的入住。',page:'行',rows:'{n} 行',emg:'紧急联系',keep:'已填写的登记表请上锁保管，超过保存期限后销毁。',chk:'退房前清单',chk1:'清洗碗盘',chk2:'垃圾分类',chk3:'关闭窗户',chk4:'归还钥匙',lic:'备案编号',evac:'疏散路线'},
+fr:{welcome:'Bienvenue',guideT:'Livret d’accueil',rulesT:'Règles de la maison',ci:'Arrivée',co:'Départ',wifi:'Wi-Fi',entry:'Accès',station:'Station la plus proche',parking:'Stationnement',address:'Adresse',host:'Hôte',contact:'Contact',access:'Accès',note:'Informations',regT:'Registre des voyageurs',regIntro:'Merci de remplir les lignes ci-dessous et de présenter votre passeport ou pièce d’identité.',foot:'Établi le {date} · Document indicatif. Les règles locales et les consignes de votre autorité prévalent.',cardSub:'Merci de les respecter : le séjour est plus agréable pour tous.',thanks:'Merci de votre séjour.',page:'lignes',rows:'{n} lignes',emg:'Urgences',keep:'Conservez les registres remplis sous clé et détruisez-les après la durée légale.',chk:'Avant de partir',chk1:'Vaisselle faite',chk2:'Déchets triés',chk3:'Fenêtres fermées',chk4:'Clé rendue',lic:'Enregistrement',evac:'Évacuation'}
+};
+var MSG={
+ko:{
+checkin:'안녕하세요, {name}입니다.\n호스트: {host}\n체크인은 {checkin}부터 가능합니다.\n출입 방법: {entry}\n와이파이: {wifi} / 비밀번호: {wifipass}\n궁금한 점은 이 메시지로 답해 주세요.',
+wifi:'{name} 와이파이 안내입니다.\n네트워크: {wifi}\n비밀번호: {wifipass}\n연결이 되지 않으면 이 메시지로 알려 주세요.',
+checkout:'{name} 체크아웃 안내입니다.\n체크아웃은 {checkout}까지입니다.\n나가실 때 설거지·쓰레기 분리배출·창문 닫기·열쇠 반납을 부탁드립니다.\n이용해 주셔서 감사합니다.'
+},
+en:{
+checkin:'Hello, this is {name}.\nHost: {host}\nCheck-in is available from {checkin}.\nEntry: {entry}\nWi-Fi: {wifi} / password: {wifipass}\nJust reply here if you need anything.',
+wifi:'Wi-Fi details for {name}.\nNetwork: {wifi}\nPassword: {wifipass}\nIf it does not connect, please let me know here.',
+checkout:'Check-out details for {name}.\nCheck-out is by {checkout}.\nBefore you leave: wash up, sort the rubbish, close the windows and return the key.\nThank you for staying with us.'
+},
+ja:{
+checkin:'こんにちは、{name}です。\nホスト：{host}\nチェックインは{checkin}から可能です。\n入室方法：{entry}\nWi-Fi：{wifi} / パスワード：{wifipass}\nご不明な点はこのメッセージへご返信ください。',
+wifi:'{name}のWi-Fi情報です。\nネットワーク：{wifi}\nパスワード：{wifipass}\n接続できない場合はこのメッセージでお知らせください。',
+checkout:'{name}のチェックアウトのご案内です。\nチェックアウトは{checkout}までです。\nご出発前に、洗い物・ゴミの分別・窓の施錠・鍵の返却をお願いします。\nご利用ありがとうございました。'
+},
+zh:{
+checkin:'您好，这里是{name}。\n房东：{host}\n入住时间从{checkin}开始。\n进入方式：{entry}\nWi-Fi：{wifi} / 密码：{wifipass}\n如有问题请直接回复本条消息。',
+wifi:'{name} 的 Wi-Fi 信息。\n网络：{wifi}\n密码：{wifipass}\n若无法连接，请在本消息中告知。',
+checkout:'{name} 退房提醒。\n请在{checkout}前退房。\n离开前请洗碗、分类垃圾、关窗并归还钥匙。\n感谢您的入住。'
+},
+fr:{
+checkin:'Bonjour, ici {name}.\nHôte : {host}\nL’arrivée est possible à partir de {checkin}.\nAccès : {entry}\nWi-Fi : {wifi} / mot de passe : {wifipass}\nRépondez simplement à ce message en cas de besoin.',
+wifi:'Informations Wi-Fi de {name}.\nRéseau : {wifi}\nMot de passe : {wifipass}\nSi la connexion échoue, prévenez-moi ici.',
+checkout:'Rappel de départ — {name}.\nLe départ se fait avant {checkout}.\nAvant de partir : vaisselle, tri des déchets, fenêtres fermées et clé rendue.\nMerci de votre séjour.'
+}
+};</script>
+<script>'use strict';
+(function(){
+var LS='staysheet.v1';
+var MAIL='bridgeco31@gmail.com';
+var CHECKOUT_URL='';
+var PRO_KEYS=[];
+var PRICE_TEXT='₩9,900 / $9 (VAT 포함, 1회)';
+var FREE_RULES=6, FREE_LANGS=['ko','en'], PRO_DOCS=['checkin','register','multi'], FREE_MSG=['checkin'];
+var SAMPLE={
+ko:{name:'온천하우스 유후인',type:'minpaku',host:'유키',city:'오이타 유후인',address:'오이타현 유후인초 1234',station:'JR 유후인역 도보 12분',contact:'예약 메시지',checkin:'15:00 이후',checkout:'10:00',wifi:'yufuin-guest',wifipass:'stay2026',entry:'현관 오른쪽 락박스 0417',parking:'건물 앞 무료 1대',access:'JR 유후인역 서쪽 출구에서 유노츠보 거리 방향으로 도보 12분. 마지막 신호등을 지나 오른쪽 세 번째 집입니다. 19시 이후 도착하면 예약 메시지로 알려 주세요.',note:'쓰레기는 화·금요일 아침 8시까지 현관 앞 지정 장소에 내놓습니다.',lic:'届出住宅 第M123456号',evac:'현관 오른쪽 소화기 · 계단으로 1층 대피 후 건물 앞 공터로',brand:'',country:'JP'},
+en:{name:'Onsen House Yufuin',type:'minpaku',host:'Yuki',city:'Yufuin, Oita',address:'1234 Yufuin-cho, Yufu, Oita',station:'JR Yufuin Station — 12 min walk',contact:'Booking message',checkin:'after 15:00',checkout:'10:00',wifi:'yufuin-guest',wifipass:'stay2026',entry:'Lockbox 0417, right of the entrance',parking:'Free — 1 car in front',access:'From the west exit of JR Yufuin Station, walk 12 minutes toward Yunotsubo street. After the last traffic light it is the third house on the right. Arriving after 19:00? Send us a booking message.',note:'Please put the rubbish out by 08:00 on Tuesday and Friday mornings, at the spot in front of the entrance.',lic:'Registered lodging No. M123456',evac:'Extinguisher right of the entrance · take the stairs to the ground floor, then the open yard in front',brand:'',country:'JP'},
+ja:{name:'温泉ハウス由布院',type:'minpaku',host:'ユキ',city:'大分・由布院',address:'大分県由布市湯布院町1234',station:'JR由布院駅 徒歩12分',contact:'予約メッセージ',checkin:'15:00以降',checkout:'10:00',wifi:'yufuin-guest',wifipass:'stay2026',entry:'玄関右側のキーボックス 0417',parking:'建物前に無料1台',access:'JR由布院駅西口から湯の坪街道方面へ徒歩12分。最後の信号を過ぎて右側3軒目です。19時以降のご到着は予約メッセージでお知らせください。',note:'ゴミは火・金曜の朝8時までに玄関前の所定の場所へお出しください。',lic:'届出住宅 第M123456号',evac:'玄関右側に消火器・階段で1階へ避難し、建物前の空地へ',brand:'',country:'JP'},
+zh:{name:'汤布院温泉之家',type:'minpaku',host:'Yuki',city:'大分 · 汤布院',address:'大分县由布市汤布院町1234',station:'JR 由布院站 步行 12 分钟',contact:'预订消息',checkin:'15:00 以后',checkout:'10:00',wifi:'yufuin-guest',wifipass:'stay2026',entry:'玄关右侧密码盒 0417',parking:'楼前免费 1 辆',access:'从 JR 由布院站西口沿汤之坪街道步行 12 分钟，过最后一个红绿灯后右侧第三栋。19 点后到达请用预订消息告知。',note:'垃圾请在周二、周五早上 8 点前放到玄关前的指定位置。',lic:'备案住宅 第M123456号',evac:'玄关右侧灭火器 · 沿楼梯疏散至一层，再到楼前空地',brand:'',country:'JP'},
+fr:{name:'Onsen House Yufuin',type:'minpaku',host:'Yuki',city:'Yufuin, Oita',address:'1234 Yufuin-cho, Yufu, Oita',station:'Gare JR de Yufuin — 12 min à pied',contact:'Message de la plateforme',checkin:'à partir de 15h00',checkout:'10h00',wifi:'yufuin-guest',wifipass:'stay2026',entry:'Boîte à clés 0417, à droite de l’entrée',parking:'Gratuit — 1 place devant',access:'Depuis la sortie ouest de la gare JR de Yufuin, 12 minutes à pied vers la rue Yunotsubo. Après le dernier feu, troisième maison à droite. Arrivée après 19h00 : prévenez-nous par message.',note:'Sortez les déchets avant 8h00 le mardi et le vendredi, à l’emplacement devant l’entrée.',lic:'Meublé enregistré n° M123456',evac:'Extincteur à droite de l’entrée · escalier jusqu’au rez-de-chaussée, puis la cour devant le bâtiment',brand:'',country:'JP'}
+};
+var EMG={
+JP:{ko:'화재·구급 119 · 경찰 110',en:'Fire / ambulance 119 · Police 110',ja:'火災・救急 119 ／ 警察 110',zh:'火警 / 急救 119 · 警察 110',fr:'Pompiers / ambulance 119 · Police 110'},
+KR:{ko:'화재·구급 119 · 경찰 112',en:'Fire / ambulance 119 · Police 112',ja:'火災・救急 119 ／ 警察 112',zh:'火警 / 急救 119 · 警察 112',fr:'Pompiers / ambulance 119 · Police 112'},
+FR:{ko:'응급 112 · 구급 15 · 경찰 17 · 소방 18',en:'Emergency 112 · Ambulance 15 · Police 17 · Fire 18',ja:'緊急 112 ／ 救急 15 ／ 警察 17 ／ 消防 18',zh:'急救 112 · 医疗 15 · 警察 17 · 消防 18',fr:'Urgences 112 · SAMU 15 · Police 17 · Pompiers 18'},
+ES:{ko:'응급 112',en:'Emergency 112',ja:'緊急 112',zh:'急救 112',fr:'Urgences 112'},
+EN:{ko:'응급 911 (EU는 112)',en:'Emergency 911 (112 in the EU)',ja:'緊急 911（EUは112）',zh:'急救 911（欧盟 112）',fr:'Urgences 911 (112 dans l’UE)'}
+};
+var S, pvActual=false, tabs=['prop','rules','reg','print','backup'];
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function t(k){return (UI[S.ui]&&UI[S.ui][k])||UI.en[k]||k;}
+function tpl(s,map){return String(s).replace(/\{(\w+)\}/g,function(_,k){return map[k]!=null?map[k]:'';});}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function typeName(v){return t('types.'+v);}
+function catName(v){return t('cats.'+v);}
+function docName(v){return t('docs.'+v);}
+function isPro(){return S.plan==='pro';}
+function docLocked(d){return !isPro()&&PRO_DOCS.indexOf(d)>=0;}
+function langLocked(l){return !isPro()&&FREE_LANGS.indexOf(l)<0;}
+function regPreset(){for(var i=0;i<REG.length;i++)if(REG[i].c===S.prop.country)return REG[i];return REG[0];}
+function fmtDate(lang){
+var d=new Date(), m=d.getMonth()+1, day=d.getDate(), y=d.getFullYear();
+if(lang==='ko')return y+'년 '+m+'월 '+day+'일';
+if(lang==='ja')return y+'年'+m+'月'+day+'日';
+if(lang==='zh')return y+'年'+m+'月'+day+'日';
+if(lang==='fr')return day+'/'+String(m).padStart(2,'0')+'/'+y;
+return day+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+y;
+}
+function fresh(){
+return {v:1,ui:'ko',plan:'free',
+prop:{name:'',type:'guesthouse',host:'',city:'',address:'',station:'',contact:'',checkin:'',checkout:'',wifi:'',wifipass:'',entry:'',parking:'',access:'',note:'',lic:'',evac:'',brand:'',country:'JP'},
+rules:RULES.map(function(r,i){return {id:r.id,on:i<FREE_RULES,own:'',ord:i};}).concat([]),
+reg:{rows:6},
+doc:{type:'guide',lang:'ko',theme:'linen'}};
+}
+function load(){
+S=fresh();
+try{
+var raw=localStorage.getItem(LS);
+if(raw){
+var o=JSON.parse(raw);
+if(o&&typeof o==='object'){
+if(o.prop)for(var k in S.prop)if(o.prop[k]!=null)S.prop[k]=String(o.prop[k]);
+if(o.ui&&UI[o.ui])S.ui=o.ui;
+if(o.plan==='pro'&&PRO_KEYS.length)S.plan='pro';
+if(o.rules&&o.rules.length){
+var known={},out=[];
+o.rules.forEach(function(r){
+if(!r||known[r.id])return; known[r.id]=1;
+out.push({id:String(r.id),on:!!r.on,own:r.own?String(r.own):'',ord:out.length});
+});
+RULES.forEach(function(r){if(!known[r.id])out.push({id:r.id,on:false,own:'',ord:out.length});});
+S.rules=out;
+}
+if(o.reg&&o.reg.rows)S.reg.rows=Math.max(4,Math.min(8,+o.reg.rows||6));
+if(o.doc){if(DOCS.indexOf(o.doc.type)>=0)S.doc.type=o.doc.type;if(UI[o.doc.lang])S.doc.lang=o.doc.lang;if(THEMES.indexOf(o.doc.theme)>=0)S.doc.theme=o.doc.theme;}
+}
+}
+}catch(e){}
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function toast(m){var el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on');},2400);}
+function go(tab){
+tabs.forEach(function(n){
+var b=$('.tab[data-tab="'+n+'"]'), v=$('#view-'+n);
+var on=n===tab;
+if(b)b.setAttribute('aria-selected',on?'true':'false');
+if(v)v.classList.toggle('on',on);
+});
+if(tab==='print'){renderPrint();setTimeout(fitPreview,30);}
+}
+function ruleDef(id){for(var i=0;i<RULES.length;i++)if(RULES[i].id===id)return RULES[i];return null;}
+function ruleText(r,lang){if(r.own)return r.own;var d=ruleDef(r.id);if(!d)return '';return d.t[lang]||d.t.en;}
+function ruleCat(r){var d=ruleDef(r.id);return r.cat||(d?d.cat:'home');}
+function activeRules(){
+var on=S.rules.filter(function(r){return r.on && (r.own||ruleDef(r.id));});
+on.sort(function(a,b){
+var ca=CATS.indexOf(ruleCat(a)), cb=CATS.indexOf(ruleCat(b));
+return ca!==cb?ca-cb:a.ord-b.ord;
+});
+if(!isPro())on=on.slice(0,20);
+var cap=isPro()?99:FREE_RULES;
+return on.filter(function(r,i){return i<cap;});
+}
+function onCount(){return S.rules.filter(function(r){return r.on;}).length;}
+function rerenderAll(){renderProp();renderRules();renderReg();renderPrint();syncPro();}
+function applyUI(){
+document.documentElement.lang=S.ui;
+$$('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'));});
+$$('[data-i18n-html]').forEach(function(el){el.innerHTML=t(el.getAttribute('data-i18n-html'));});
+$$('[data-i18n-ph]').forEach(function(el){el.setAttribute('placeholder',t(el.getAttribute('data-i18n-ph')));});
+var ui=$('#uiLang');
+if(ui){ui.innerHTML='';UI_LANGS.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];ui.appendChild(o);});ui.value=S.ui;}
+var pt=$('#propType');
+if(pt){pt.innerHTML='';TYPES.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=typeName(v);pt.appendChild(o);});pt.value=S.prop.type;}
+var nc=$('#newCat');
+if(nc){nc.innerHTML='';CATS.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=catName(c);nc.appendChild(o);});}
+var rl=$('#rulesLang');
+if(rl){rl.innerHTML='';UI_LANGS.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1]+(langLocked(l[0])?' · Pro':'');rl.appendChild(o);});rl.value=S.doc.lang;}
+var ol=$('#outLang');
+if(ol){ol.innerHTML='';UI_LANGS.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1]+(langLocked(l[0])?' · Pro':'');ol.appendChild(o);});ol.value=S.doc.lang;}
+}
+function renderProp(){
+$$('[data-p]').forEach(function(el){
+var k=el.getAttribute('data-p');
+if(el.tagName==='SELECT'){el.value=S.prop[k]||'';}else{el.value=S.prop[k]||'';}
+});
+var need=['name','checkin','checkout','wifi','entry','station','contact','evac'];
+var filled=need.filter(function(k){return String(S.prop[k]||'').trim();}).length;
+var pf=$('#propFill'); if(pf)pf.textContent=filled+' / '+need.length;
+var box=$('#propWarns'); if(!box)return;
+var on=onCount(), items=[];
+if(!String(S.prop.name).trim())items.push(['warn',t('warn.name')]);
+if(!String(S.prop.checkin).trim()||!String(S.prop.checkout).trim())items.push(['warn',t('warn.checkin')]);
+if(!String(S.prop.wifi).trim())items.push(['warn',t('warn.wifi')]);
+if(!String(S.prop.entry).trim())items.push(['warn',t('warn.entry')]);
+if(!String(S.prop.contact).trim())items.push(['warn',t('warn.contact')]);
+if(!String(S.prop.evac).trim())items.push(['warn',t('warn.evac')]);
+if(on<3)items.push(['warn',t('warn.rules')]);
+items=items.length?items:[['ok',t('ok.excellent')+' ('+on+')']];
+box.innerHTML=items.map(function(it){return '<div class="banner on" style="margin:0;'+(it[0]==='ok'?'border-color:rgba(31,107,88,.24);background:var(--acc2);color:var(--acc3)':'')+'">'+esc(it[1])+'</div>';}).join('');
+}
+function renderRules(){
+var list=$('#ruleList'); if(!list)return;
+var rows='';
+S.rules.forEach(function(r,i){
+var d=ruleDef(r.id), o=r.own?r.own:(d?(d.t[S.doc.lang]||d.t.en):'');
+rows+='<li class="irow'+(r.on?'':' off')+'" data-rid="'+esc(r.id)+'">'
++'<div class="ord"><button type="button" data-mv="up" aria-label="up">▲</button><button type="button" data-mv="down" aria-label="down">▼</button></div>'
++'<div class="imain"><input class="inp" data-rt="'+esc(r.id)+'" maxlength="160" value="'+esc(o)+'" aria-label="rule text">'
++'<div class="imetax"><select class="sel" data-rc="'+esc(r.id)+'" aria-label="category">'+CATS.map(function(c){return '<option value="'+c+'"'+(c===ruleCat(r)?' selected':'')+'>'+esc(catName(c))+'</option>';}).join('')+'</select>'
++(r.own?'<button type="button" class="btn link" data-rr="'+esc(r.id)+'">'+esc(t('rules.reset'))+'</button><span class="own">✦</span>':'')
++'</div></div>'
++'<div class="irts"><label class="tgl"><input type="checkbox" data-ron="'+esc(r.id)+'"'+(r.on?' checked':'')+'><span>'+esc(String(i+1).padStart(2,'0'))+'</span></label>'
++(ruleDef(r.id)?'':'<button type="button" class="del" data-rdel="'+esc(r.id)+'" aria-label="delete">✕</button>')
++'</div></li>';
+});
+list.innerHTML=rows||'<li class="emptylist">'+esc(t('rules.empty'))+'</li>';
+var cnt=$('#ruleCount'); if(cnt)cnt.textContent=onCount()+' / 15';
+var bn=$('#ruleBanner');
+if(bn){
+if(!isPro()&&onCount()>=FREE_RULES){bn.className='banner on';bn.innerHTML='<b>'+esc(t('rules.limit'))+'</b>';}
+else {bn.className='banner';bn.innerHTML='';}
+}
+var pv=$('#rulesPreview');
+if(pv){
+var act=activeRules();
+pv.innerHTML=act.length?act.map(function(r,i){return '<li style="list-style:none;display:flex;gap:9px;font-size:13.5px;line-height:1.5;padding:7px 0;border-bottom:1px solid var(--line)"><b class="mono" style="color:var(--acc);font-size:11.5px;padding-top:2px">'+String(i+1).padStart(2,'0')+'</b><span>'+esc(ruleText(r,S.doc.lang))+'</span></li>';}).join(''):'<li class="emptylist" style="list-style:none">'+esc(t('rules.empty'))+'</li>';
+}
+}
+function renderReg(){
+var r=regPreset(), t2=L[S.doc.lang]||L.en;
+var sel=$('#regCountry');
+if(sel){sel.innerHTML='';REG.forEach(function(p){var o=document.createElement('option');o.value=p.c;o.textContent=p.c+' — '+p.title;sel.appendChild(o);});sel.value=r.c;}
+var rs=$('#regRows');
+if(rs){rs.innerHTML='';[4,6,8].forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=tpl(L[S.doc.lang].rows||'{n}',{n:n});rs.appendChild(o);});rs.value=S.reg.rows;}
+var lg=$('#regLegal');
+if(lg)lg.innerHTML='<b>'+esc(r.title)+' — '+esc(r.legal)+'</b><span>'+esc(r.note)+'</span>'+(r.c==='EN'?'':'<span>'+esc(r.en)+'</span>');
+var tb=$('#regCols');
+if(tb){tb.innerHTML='<tr><th style="width:34px">No.</th>'+r.cols.map(function(c,i){return '<th>'+esc(c)+'<br><small style="font-weight:500;color:var(--ink3)">'+(r.colsEn?esc(r.colsEn[i]):'')+'</small></th>';}).join('')+'</tr>';}
+var cc=$('#regColCount'); if(cc)cc.textContent=r.cols.length+1;
+var rm=$('#regMeta'); if(rm)rm.textContent='A4 · '+S.reg.rows+' '+tpl(L[S.doc.lang].page||'rows',{});
+}
+function infoCell(k,v){if(!v)return '';return '<div class="sh-cell"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div></div>';}
+function footLine(lang){
+var p=S.prop, t2=L[lang]||L.en;
+var left='<span>'+esc(tpl(t2.foot,{date:fmtDate(lang)}))+'</span>';
+var right='<span>'+(isPro()&&p.brand?esc(p.brand)+' · ':'')+'StaySheet'+(isPro()?'':' Free')+'</span>';
+return '<div class="sh-foot">'+left+right+'</div>';
+}
+function rulesOl(list,lang,cls){
+return '<ol class="sh-rules'+(cls||'')+'">'+list.map(function(r,i){return '<li><span class="n">'+String(i+1).padStart(2,'0')+'</span>'+esc(ruleText(r,lang))+'</li>';}).join('')+'</ol>';
+}
+function emgBlock(lang){
+var e=EMG[S.prop.country]||EMG.EN;
+return '<div class="sh-sec"><h3>'+esc((L[lang]||L.en).emg||'Emergency')+'</h3><p>'+esc(e[lang]||e.en)+'</p></div>';
+}
+function headBlock(lang,kicker,title,sub){
+var p=S.prop;
+return '<div class="sh-head"><div><div class="sh-kicker">STAYSHEET · '+esc(kicker)+'</div><h2 class="sh-title">'+esc(title)+'</h2>'
++(sub?'<div class="sh-sub">'+esc(sub)+'</div>':'')+'</div>'
++'<div class="sh-addr">'+(p.address?'<b>'+esc((L[lang]||L.en).address)+'</b>'+esc(p.address):'')+(p.contact?'<div>'+esc((L[lang]||L.en).contact)+' · '+esc(p.contact)+'</div>':'')+(p.lic?'<div>'+esc((L[lang]||L.en).lic)+' · '+esc(p.lic)+'</div>':'')+'</div></div>';
+}
+function sheetGuide(lang){
+var p=S.prop,t2=L[lang]||L.en,act=activeRules();
+var cells=[infoCell(t2.ci,p.checkin),infoCell(t2.co,p.checkout),infoCell(t2.wifi,p.wifi?p.wifi+(p.wifipass?' / '+p.wifipass:''):''),infoCell(t2.entry,p.entry),infoCell(t2.station,p.station),infoCell(t2.parking,p.parking)].join('');
+var h='<div class="sheet" data-doc="guide" data-theme="'+S.doc.theme+'">';
+h+=headBlock(lang,'GUEST GUIDE',p.name||t2.guideT,[typeName(p.type),p.city].filter(Boolean).join(' · '));
+h+='<p class="sh-welcome">'+esc(t2.welcome)+(p.host?' · '+esc(p.host):'')+'</p>';
+if(cells)h+='<div class="sh-info">'+cells+'</div>';
+if(p.access)h+='<div class="sh-sec"><h3>'+esc(t2.access)+'</h3><p>'+esc(p.access)+'</p></div>';
+if(act.length)h+='<div class="sh-sec"><h3>'+esc(t2.rulesT)+'</h3>'+rulesOl(act,lang)+'</div>';
+if(p.evac)h+='<div class="sh-sec"><h3>'+esc(t2.evac)+'</h3><p>'+esc(p.evac)+'</p></div>';
+if(p.note)h+='<div class="sh-sec"><h3>'+esc(t2.note)+'</h3><p>'+esc(p.note)+'</p></div>';
+if(t2.chk)h+='<div class="sh-sec sh-chk"><h3>'+esc(t2.chk)+'</h3><ul><li>'+esc(t2.chk1)+'</li><li>'+esc(t2.chk2)+'</li><li>'+esc(t2.chk3)+'</li><li>'+esc(t2.chk4)+'</li></ul></div>';
+h+=emgBlock(lang);
+h+='<div class="sh-grow"></div>';
+h+=footLine(lang);
+return h+'</div>';
+}
+function sheetCard(lang){
+var p=S.prop,t2=L[lang]||L.en,act=activeRules().slice(0,10);
+var h='<div class="sheet" data-doc="card" data-theme="'+S.doc.theme+'">';
+h+=headBlock(lang,'HOUSE RULES',p.name||t2.rulesT,[typeName(p.type),p.city].filter(Boolean).join(' · '));
+h+='<p class="sh-welcome">'+esc(t2.cardSub)+'</p>';
+var cls=act.length<=5?' one xl':(act.length<=8?' one lg':' one');
+h+=act.length?rulesOl(act,lang,cls):'<p>'+esc(t('rules.empty'))+'</p>';
+h+=emgBlock(lang);
+h+=footLine(lang);
+return h+'</div>';
+}
+function sheetCheckin(lang){
+var p=S.prop,t2=L[lang]||L.en;
+var cells=[infoCell(t2.ci,p.checkin),infoCell(t2.co,p.checkout),infoCell(t2.wifi,p.wifi?p.wifi+(p.wifipass?' / '+p.wifipass:''):''),infoCell(t2.entry,p.entry)].join('');
+var h='<div class="sheet" data-doc="checkin" data-theme="'+S.doc.theme+'">';
+h+=headBlock(lang,'CHECK-IN',p.name||t2.guideT,p.station||p.city);
+h+='<p class="sh-big">'+esc(t2.welcome)+(p.host?' · '+esc(p.host):'')+'</p>';
+if(cells)h+='<div class="sh-info">'+cells+'</div>';
+var top=activeRules().slice(0,4);
+if(top.length)h+='<div class="sh-sec"><h3>'+esc(t2.rulesT)+'</h3>'+rulesOl(top,lang,' one lg')+'</div>';
+h+=emgBlock(lang);
+h+=footLine(lang);
+return h+'</div>';
+}
+function sheetRegister(lang){
+var p=S.prop,r=regPreset(),t2=L[lang]||L.en,rows=S.reg.rows;
+var sum=r.widths.reduce(function(a,b){return a+b;},0);
+var h='<div class="sheet" data-doc="register" data-theme="'+S.doc.theme+'">';
+h+=headBlock(lang,'GUEST REGISTER',r.title,p.name);
+h+='<div class="reg-legal"><b>'+esc(r.title)+' — '+esc(r.legal)+'</b><span>'+esc(r.note)+'</span>'+(r.c==='EN'?'':'<span>'+esc(r.en)+'</span>')+'</div>';
+h+='<p class="sh-note" style="margin:0 0 3mm">'+esc(r.intro||t2.regIntro)+'</p>';
+h+='<table class="reg-table"><thead><tr><th style="width:5%">No.</th>'+r.cols.map(function(c,i){
+var w=(r.widths[i]/sum)*95;
+return '<th style="width:'+w.toFixed(2)+'%">'+esc(c)+(r.colsEn?'<small>'+esc(r.colsEn[i])+'</small>':'')+'</th>';}).join('')+'</tr></thead><tbody>';
+for(var i=0;i<rows;i++)h+='<tr><td class="no">'+String(i+1).padStart(2,'0')+'</td>'+r.cols.map(function(){return '<td></td>';}).join('')+'</tr>';
+h+='</tbody></table>';
+h+='<div class="sh-note">'+esc(r.keep||t2.keep||'')+'</div>';
+h+=footLine(lang);
+return h+'</div>';
+}
+function sheetMulti(lang){
+return UI_LANGS.map(function(l){return sheetGuide(l[0]);}).join('');
+}
+function buildSheet(){
+var d=S.doc.type,lang=S.doc.lang;
+if(d==='card')return sheetCard(lang);
+if(d==='checkin')return sheetCheckin(lang);
+if(d==='register')return sheetRegister(lang);
+if(d==='multi')return sheetMulti(lang);
+return sheetGuide(lang);
+}
+function renderPrint(){
+var seg=$('#docSeg');
+if(seg){
+seg.innerHTML='';
+DOCS.forEach(function(d){
+var b=document.createElement('button');
+b.type='button';b.setAttribute('data-doc',d);b.setAttribute('aria-pressed',d===S.doc.type?'true':'false');
+b.innerHTML=esc(docName(d))+(docLocked(d)?' <span style="font:600 9px/1 var(--mono);color:var(--warn)">PRO</span>':'');
+seg.appendChild(b);
+});
+}
+var ths=$('#themeSeg');
+if(ths){
+ths.innerHTML='';
+THEMES.forEach(function(th){
+var b=document.createElement('button');b.type='button';b.setAttribute('data-theme',th);
+b.setAttribute('aria-pressed',th===S.doc.theme?'true':'false');b.textContent=t('themes.'+th);ths.appendChild(b);
+});
+}
+var ol=$('#outLang'); if(ol)ol.value=S.doc.lang;
+var rl=$('#rulesLang'); if(rl)rl.value=S.doc.lang;
+var locked=docLocked(S.doc.type);
+var html=buildSheet();
+var wrap=$('#pvWrap');
+if(wrap){
+wrap.innerHTML=html;
+$$('.sheet',wrap).forEach(function(el){if(locked)el.classList.add('pro-lock');});
+}
+var ps=$('#printSheet'); if(ps)ps.innerHTML=html;
+var meta=$('#pvMeta');
+if(meta){
+var pages=(S.doc.type==='multi')?5:(S.doc.type==='guide'?'A4 210×297':(S.doc.type==='register'?'A4 210×297':'A5 148×210'));
+meta.textContent=(S.doc.type==='multi'?'A4 × 5':pages)+' · '+(L[S.doc.lang]?'OK':'');
+}
+var b=$('#printBanner');
+if(b){
+if(locked){b.className='banner on';b.innerHTML='<b>'+esc(t('pr.lockedDoc'))+'</b> <button class="btn small" data-act="reserve" type="button" style="margin-top:8px">'+esc(t('plan.cta'))+'</button>';}
+else if(S.doc.type==='multi'){b.className='banner on';b.innerHTML=esc(t('pr.multiNote'));}
+else {b.className='banner';b.innerHTML='';}
+}
+renderMsgs();
+setPageCss();
+setTimeout(fitPreview,10);
+syncPro();
+}
+function renderMsgs(){
+var box=$('#msgBox'); if(!box)return;
+var kinds=[['checkin','pr.msgCheckin'],['wifi','pr.msgWifi'],['checkout','pr.msgCheckout']];
+box.innerHTML=kinds.map(function(k){
+var locked=!isPro()&&FREE_MSG.indexOf(k[0])<0;
+var text=msgText(S.doc.lang,k[0]);
+return '<div class="msgcard"><h4>'+esc(t(k[1]))+(locked?'<span class="badge warn">PRO</span>':'')+'</h4>'
++'<textarea readonly aria-label="'+esc(t(k[1]))+'">'+esc(text)+'</textarea>'
++'<div class="toolbar" style="margin-top:8px">'
++'<button class="btn small" data-act="copy-msg" data-kind="'+k[0]+'" type="button"'+(locked?' disabled':'')+'>'+esc(t('pr.copy'))+'</button>'
++'<button class="btn small ghost" data-act="down-msg" data-kind="'+k[0]+'" type="button"'+(locked?' disabled':'')+'>'+esc(t('pr.down'))+'</button>'
++(locked?'<span class="tiny">'+esc(t('pr.msgLocked'))+'</span>':'')
++'</div></div>';
+}).join('');
+var ml=$('#msgLang'); if(ml)ml.textContent=S.doc.lang.toUpperCase();
+}
+function msgText(lang,kind){
+var tpls=MSG[lang]||MSG.en, s=tpls[kind]||MSG.en[kind]||'', p=S.prop;
+var map={name:p.name||'',host:p.host||'',checkin:p.checkin,checkout:p.checkout,wifi:p.wifi,wifipass:p.wifipass,entry:p.entry};
+return String(s).split('\n').filter(function(line){
+var m=line.match(/\{(\w+)\}/g)||[];
+for(var i=0;i<m.length;i++){var k=m[i].slice(1,-1);if(!String(map[k]||'').trim())return false;}
+return true;
+}).map(function(line){return tpl(line,map).replace(/\s+$/,'');}).join('\n');
+}
+function setPageCss(){
+var d=S.doc.type;
+var size=(d==='card'||d==='checkin')?'A5 portrait':'A4 portrait';
+var margin=(d==='card'||d==='checkin')?'10mm':'12mm';
+var st=document.getElementById('pageCss');
+if(!st){st=document.createElement('style');st.id='pageCss';document.head.appendChild(st);}
+st.textContent='@page{size:'+size+';margin:'+margin+'}';
+}
+function fitPreview(){
+var f=$('#pvFrame'),w=$('#pvWrap'),b=$('#pvBox');
+if(!f||!w||!b||pvActual)return;
+var sw=w.scrollWidth||794;
+var avail=f.clientWidth-28;
+if(avail<80)return;
+var s=Math.min(1,avail/sw);
+w.style.transform='scale('+s+')';
+b.style.height=Math.max(10,w.scrollHeight*s)+'px';
+}
+function proHref(){
+var p=S.prop;
+if(CHECKOUT_URL)return CHECKOUT_URL;
+var subj='[StaySheet] Pro 예약 문의';
+var body='안녕하세요. StaySheet Pro 예약을 문의드립니다.'
++'\n\n지금 인쇄하려는 숙소는 '+(p.name||'아직 이름을 넣지 않은 숙소')+'이고, '+typeName(p.type)+'으로 운영하고 있습니다.'
++'\n출력 언어는 '+S.doc.lang.toUpperCase()+'이고, 숙박자 명부는 '+regPreset().c+' 서식을 쓰려고 합니다. 켜 둔 하우스룰은 '+onCount()+'개입니다.'
++'\n\n런치가 '+PRICE_TEXT+'으로 안내되어 있는데, 이 가격에 예약할 수 있을까요. 결제 링크와 Pro 코드를 보내 주시면 바로 사용하겠습니다.'
++'\n\n감사합니다.';
+return 'mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+}
+function syncPro(){
+var cta=$('#proCta');
+if(cta){cta.href=proHref();cta.textContent=CHECKOUT_URL?t('plan.buy'):t('plan.cta');}
+var st=$('#planState');
+if(st)st.textContent=isPro()?t('plan.active'):(CHECKOUT_URL?t('plan.ready'):t('plan.pending'));
+var pb=$('.btn.primary[data-act="print"]');
+if(pb)pb.setAttribute('data-locked',docLocked(S.doc.type)?'1':'0');
+}
+function upgrade(msg){
+toast(msg||t('plan.lockedToast'));
+setTimeout(function(){var el=$('#pricing');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});},200);
+}
+function activatePro(){
+if(!PRO_KEYS.length){toast(t('plan.noKey'));return;}
+var v=window.prompt(t('plan.keyAsk'),'');
+if(!v)return;
+if(PRO_KEYS.indexOf(String(v).trim().toUpperCase())>=0){S.plan='pro';save();rerenderAll();toast(t('plan.active'));}
+else toast(t('plan.badKey'));
+}
+function dl(name,text,mime){
+var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});
+var a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download=name;
+document.body.appendChild(a);a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+toast(t('toast.exported'));
+}
+function slug(){
+var n=(S.prop.name||'staysheet').toLowerCase().replace(/[^a-z0-9가-힣ぁ-んァ-ヶ一-龠]+/g,'-').replace(/^-+|-+$/g,'');
+return n||'staysheet';
+}
+function csvCell(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function exportRulesCsv(){
+var lang=S.doc.lang;
+var rows=[['no','category','text_'+lang]];
+activeRules().forEach(function(r,i){rows.push([i+1,r.cat||ruleCat(r),ruleText(r,lang)]);});
+dl(slug()+'-rules-'+lang+'.csv',rows.map(function(r){return r.map(csvCell).join(',');}).join('\r\n'),'text/csv;charset=utf-8');
+}
+function exportRegCsv(){
+var r=regPreset();
+var head=['No.'].concat(r.cols);
+var lines=[head.map(csvCell).join(',')];
+for(var i=1;i<=20;i++)lines.push([i].concat(r.cols.map(function(){return '';})).join(','));
+dl(slug()+'-register-'+r.c+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');
+}
+function exportJson(){
+dl(slug()+'-staysheet.json',JSON.stringify(S,null,2),'application/json');
+}
+function importJson(file){
+var fr=new FileReader();
+fr.onload=function(){
+try{
+var o=JSON.parse(String(fr.result));
+if(!o||typeof o!=='object')throw 0;
+localStorage.setItem(LS,JSON.stringify(o));
+load();applyUI();rerenderAll();
+toast(t('toast.imported'));
+}catch(e){toast(t('toast.badfile'));}
+};
+fr.readAsText(file);
+}
+function bind(){
+document.addEventListener('click',function(e){
+var tabBtn=e.target.closest?e.target.closest('.tab'):null;
+if(tabBtn){go(tabBtn.getAttribute('data-tab'));return;}
+var dseg=e.target.closest?e.target.closest('#docSeg button'):null;
+if(dseg){S.doc.type=dseg.getAttribute('data-doc');save();renderPrint();go('print');return;}
+var ths=e.target.closest?e.target.closest('#themeSeg button'):null;
+if(ths){S.doc.theme=ths.getAttribute('data-theme');save();renderPrint();return;}
+var act=e.target.closest?e.target.closest('[data-act]'):null;
+if(!act)return;
+var a=act.getAttribute('data-act');
+if(a==='print'){
+if(docLocked(S.doc.type)){upgrade(t('plan.lockedToast'));return;}
+setPageCss();window.print();return;
+}
+if(a==='print-reg'){
+S.doc.type='register';S.doc.lang=S.ui;save();
+if(docLocked('register')){upgrade(t('plan.lockedToast'));return;}
+setPageCss();
+var ps=$('#printSheet');if(ps)ps.innerHTML=sheetRegister(S.doc.lang);
+window.print();return;
+}
+if(a==='sample'){
+S.prop=Object.assign(S.prop,clone(SAMPLE[S.ui]||SAMPLE.en));
+S.rules.forEach(function(r,i){r.on=i<6;});
+save();rerenderAll();go('prop');toast(t('toast.sample'));return;
+}
+if(a==='clear-prop'){
+Object.keys(S.prop).forEach(function(k){if(k!=='type'&&k!=='country')S.prop[k]='';});
+save();rerenderAll();return;
+}
+if(a==='add-rule'){
+var inp=$('#newRule'), sel=$('#newCat');
+var v=inp?inp.value.trim():'';
+if(!v)return;
+if(!isPro()&&onCount()>=FREE_RULES){upgrade(t('plan.lockedToast'));return;}
+S.rules.push({id:'c'+Date.now(),on:true,own:v,cat:sel?sel.value:'home',ord:S.rules.length});
+save();if(inp)inp.value='';renderRules();renderPrint();return;
+}
+if(a==='rules-all'){
+if(!isPro()){upgrade(t('plan.lockedToast'));return;}
+S.rules.forEach(function(r){r.on=true;});save();renderRules();renderPrint();return;
+}
+if(a==='rules-none'){S.rules.forEach(function(r){r.on=false;});save();renderRules();renderPrint();return;}
+if(a==='exp-json'){exportJson();return;}
+if(a==='csv-rules'){
+if(!isPro()){upgrade(t('plan.lockedToast'));return;}
+exportRulesCsv();return;
+}
+if(a==='csv-reg'){
+if(!isPro()){upgrade(t('plan.lockedToast'));return;}
+exportRegCsv();return;
+}
+if(a==='reset'){
+if(window.confirm(t('bk.resetQ'))){try{localStorage.removeItem(LS);}catch(e){} load();applyUI();rerenderAll();toast(t('toast.reset'));}
+return;
+}
+if(a==='reserve'){if(CHECKOUT_URL){window.open(CHECKOUT_URL,'_blank','noopener');}else{window.location.href=proHref();}return;}
+if(a==='copy-msg'){
+var k=act.getAttribute('data-kind'), txt=msgText(S.doc.lang,k);
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(t('toast.copied'));},function(){fallbackCopy(txt);});}
+else fallbackCopy(txt);
+return;
+}
+if(a==='down-msg'){dl(slug()+'-'+act.getAttribute('data-kind')+'-'+S.doc.lang+'.txt',msgText(S.doc.lang,act.getAttribute('data-kind')));return;}
+if(a==='toggle-size'){
+pvActual=!pvActual;
+var f=$('#pvFrame'), w=$('#pvWrap'), bx=$('#pvBox'), lbl=act.querySelector('span')||act;
+if(pvActual){w.style.transform='';if(bx)bx.style.height='';if(f)f.classList.add('actual');act.setAttribute('aria-pressed','true');act.textContent=t('pr.fit');}
+else {if(f)f.classList.remove('actual');act.setAttribute('aria-pressed','false');act.textContent=t('pr.actual');fitPreview();}
+return;
+}
+if(a==='activate'){activatePro();return;}
+});
+document.addEventListener('input',function(e){
+var el=e.target;
+if(el.hasAttribute&&el.hasAttribute('data-p')){
+S.prop[el.getAttribute('data-p')]=el.value;save();renderProp();renderPrint();return;
+}
+if(el.hasAttribute&&el.hasAttribute('data-rt')){
+var id=el.getAttribute('data-rt'), r=findRule(id);
+if(r){r.own=el.value;save();renderRules();renderPrint();}
+return;
+}
+});
+document.addEventListener('change',function(e){
+var el=e.target;
+if(el.id==='uiLang'){S.ui=el.value;save();applyUI();rerenderAll();return;}
+if(el.id==='outLang'||el.id==='rulesLang'){
+var v=el.value;
+if(langLocked(v)){toast(t('toast.lang'));}
+S.doc.lang=v;save();renderRules();renderReg();renderPrint();return;
+}
+if(el.id==='regCountry'){S.prop.country=el.value;save();renderReg();renderPrint();return;}
+if(el.id==='regRows'){S.reg.rows=+el.value||6;save();renderReg();renderPrint();return;}
+if(el.id==='propType'){S.prop.type=el.value;save();renderProp();renderPrint();return;}
+if(el.hasAttribute&&el.hasAttribute('data-ron')){
+var id=el.getAttribute('data-ron'), r=findRule(id);
+if(!r)return;
+if(el.checked&&!isPro()&&onCount()>=FREE_RULES){el.checked=false;upgrade(t('plan.lockedToast'));return;}
+r.on=el.checked;save();renderRules();renderProp();renderPrint();return;
+}
+if(el.hasAttribute&&el.hasAttribute('data-rc')){
+var r2=findRule(el.getAttribute('data-rc'));
+if(r2){r2.cat=el.value;save();renderRules();renderPrint();}
+return;
+}
+if(el.id==='impFile'&&el.files&&el.files[0]){importJson(el.files[0]);return;}
+});
+document.addEventListener('click',function(e){
+var mv=e.target.closest?e.target.closest('[data-mv]'):null;
+if(mv){
+var li=mv.closest('.irow'), id=li.getAttribute('data-rid'), r=findRule(id);
+if(!r)return;
+var i=S.rules.indexOf(r), d=mv.getAttribute('data-mv')==='up'?-1:1, j=i+d;
+if(j<0||j>=S.rules.length)return;
+S.rules.splice(i,1);S.rules.splice(j,0,r);
+S.rules.forEach(function(x,n){x.ord=n;});
+save();renderRules();renderPrint();return;
+}
+var rd=e.target.closest?e.target.closest('[data-rdel]'):null;
+if(rd){var id2=rd.getAttribute('data-rdel');S.rules=S.rules.filter(function(x){return x.id!==id2;});save();renderRules();renderProp();renderPrint();return;}
+var rr=e.target.closest?e.target.closest('[data-rr]'):null;
+if(rr){var r3=findRule(rr.getAttribute('data-rr'));if(r3){r3.own='';save();renderRules();renderPrint();}return;}
+});
+window.addEventListener('resize',function(){if($('#view-print').classList.contains('on'))fitPreview();});
+window.addEventListener('beforeprint',function(){setPageCss();});
+}
+function findRule(id){for(var i=0;i<S.rules.length;i++)if(S.rules[i].id===id)return S.rules[i];return null;}
+function fallbackCopy(txt){
+var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.left='-9999px';
+document.body.appendChild(ta);ta.select();
+try{document.execCommand('copy');toast(t('toast.copied'));}catch(e){}
+ta.remove();
+}
+function init(){
+load();applyUI();bind();rerenderAll();
+var lk=$('#lsKey');if(lk)lk.textContent='localStorage: '+LS;
+go('prop');
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>
+</body>
+</html>
